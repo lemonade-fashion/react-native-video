@@ -5,7 +5,8 @@
   "description": "Documentation for react-native-video",
   "scripts": {
     "dev": "next dev",
-    "build": "next build"
+    "build": "next build",
+    "postinstall": "node patch-nextra-layout.cjs"
   },
   "dependencies": {
     "next": "16.5.1",

@@ -4,6 +4,7 @@ import { getPageMap } from 'nextra/page-map';
 import 'nextra-theme-docs/style.css';
 
 export const metadata = {
+  metadataBase: new URL('https://docs.thewidlarzgroup.com/react-native-video'),
   title: 'React Native Video',
   description: 'Video component for React Native',
   openGraph: {
