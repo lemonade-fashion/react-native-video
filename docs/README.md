@@ -1,15 +1,16 @@
 # react-native-video-docs
 
 This is the documentation for the [react-native-video](github.com/TheWidlarzGroup/react-native-video).
-Project is using [bun](https://bun.sh) to build and run the documentation.
+The docs use Next.js 16 and Nextra 4. The existing Markdown routes are served from
+`content/` through the App Router catch-all route in `app/`.
 Framework for static site generation is [Nextra](https://nextra.site/docs)
 
 ```bash
-bun install
+npm ci
 ```
 
 To run:
 
 ```bash
-bun run dev
+npm run dev
 ```

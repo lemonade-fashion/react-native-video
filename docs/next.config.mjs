@@ -1,9 +1,6 @@
-/* eslint-disable @typescript-eslint/no-var-requires */
+import nextra from 'nextra';
 
-const withNextra = require('nextra')({
-  theme: 'nextra-theme-docs',
-  themeConfig: './theme.config.jsx',
-});
+const withNextra = nextra();
 
 let assetPrefix = '';
 let basePath = '';
@@ -18,7 +15,7 @@ if (process.env.GITHUB_ACTIONS) {
   basePath = `/${repo_name}`;
 }
 
-module.exports = withNextra({
+export default withNextra({
   output: 'export',
   images: {
     unoptimized: true,

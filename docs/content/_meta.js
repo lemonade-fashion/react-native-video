@@ -1,4 +1,4 @@
-{
+export default {
   "index": "Introduction",
   "installation": "Installation",
   "component": "API",
@@ -23,4 +23,4 @@
     "href": "https://github.com/TheWidlarzGroup/react-native-video/tree/master/examples"
   },
   "projects": "Useful projects"
-}
+};
