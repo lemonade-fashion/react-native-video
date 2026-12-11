@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const packageDir = path.dirname(require.resolve('nextra-theme-docs/package.json'));
+const packageDir = path.join(__dirname, 'node_modules', 'nextra-theme-docs');
 const packageVersion = require(path.join(packageDir, 'package.json')).version;
 if (packageVersion !== '4.6.1') {
   throw new Error(`Review Nextra layout patch for version ${packageVersion}`);
