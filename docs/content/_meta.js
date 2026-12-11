@@ -1,4 +1,4 @@
-{
+export default {
   "index": "Introduction",
   "installation": "Installation",
   "component": "API",
@@ -10,7 +10,6 @@
   "updating": "Updating",
   "changelog": {
     "title": "Changelog",
-    "newWindow": true,
     "href": "https://github.com/TheWidlarzGroup/react-native-video/blob/master/CHANGELOG.md"
   },
   "separator_community": {
@@ -19,8 +18,7 @@
   },
   "example_apps": {
     "title": "Example Apps",
-    "newWindow": true,
     "href": "https://github.com/TheWidlarzGroup/react-native-video/tree/master/examples"
   },
   "projects": "Useful projects"
-}
+};

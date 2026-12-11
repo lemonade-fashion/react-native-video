@@ -1,8 +1,8 @@
-{
+export default {
   "caching": "Caching",
   "misc": "Misc",
   "debug": "Debugging",
   "new-arch": "New Architecture",
   "expo": "Expo",
   "plugin": "Plugin (experimental)"
-}
+};
