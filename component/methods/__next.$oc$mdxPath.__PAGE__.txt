@@ -1,0 +1,352 @@
+2:"$Sreact.fragment"
+3:"/react-native-video/_next/static/chunks/12zzghlqdi8c5.js"
+4:"/react-native-video/_next/static/chunks/17n3hxbl34bhc.js"
+5:"/react-native-video/_next/static/chunks/27qsrbtu73knc.js"
+6:"/react-native-video/_next/static/chunks/27jqzjzq3adxm.js"
+7:I[39756,["$3","$4","$5","$6"],"default"]
+8:I[37457,["$3","$4","$5","$6"],"default"]
+d:I[55169,["$3","$4","$5","$6"],"TOCProvider"]
+e:I[769,["$3","$4","$5","$6"],"Sidebar"]
+f:I[47486,["$3","$4","$5","$6"],"ClientWrapper"]
+15:"ViewportBoundary"
+16:I[97367,["$3","$4","$5","$6"],"$15"]
+17:"MetadataBoundary"
+18:I[97367,["$3","$4","$5","$6"],"$17"]
+19:"$Sreact.suspense"
+1a:I[27201,["$3","$4","$5","$6"],"IconMark"]
+a:X
+a:C
+b:X
+10:T19ac,import PlatformsList from '../../components/PlatformsList/PlatformsList.tsx';
+
+# Methods
+
+This page shows the list of available methods
+
+### `dismissFullscreenPlayer`
+
+<PlatformsList types={['Android', 'iOS']} />
+
+`dismissFullscreenPlayer(): Promise<void>`
+
+Take the player out of fullscreen mode.
+
+> [!WARNING]
+> deprecated, use setFullScreen method instead
+
+### `pause`
+
+<PlatformsList types={['Android', 'iOS']} />
+
+`pause(): Promise<void>`
+
+Pause the video.
+
+### `presentFullscreenPlayer`
+
+<PlatformsList types={['Android', 'iOS']} />
+
+`presentFullscreenPlayer(): Promise<void>`
+
+Put the player in fullscreen mode.
+
+On iOS, this displays the video in a fullscreen view controller with controls.
+
+On Android, this puts the navigation controls in fullscreen mode. It is not a complete fullscreen implementation, so you will still need to apply a style that makes the width and height match your screen dimensions to get a fullscreen video.
+
+> [!WARNING]
+> deprecated, use setFullScreen method instead
+
+### `resume`
+
+<PlatformsList types={['Android', 'iOS']} />
+
+`resume(): Promise<void>`
+
+Resume the video.
+
+### `restoreUserInterfaceForPictureInPictureStopCompleted`
+
+<PlatformsList types={['iOS']} />
+
+`restoreUserInterfaceForPictureInPictureStopCompleted(restored)`
+
+This function corresponds to the completion handler in Apple's [restoreUserInterfaceForPictureInPictureStop](https://developer.apple.com/documentation/avkit/avpictureinpicturecontrollerdelegate/1614703-pictureinpicturecontroller?language=objc). IMPORTANT: This function must be called after `onRestoreUserInterfaceForPictureInPictureStop` is called.
+
+### `save`
+
+<PlatformsList types={['iOS']} />
+
+`save(): Promise<{ uri: string }>`
+
+Save video to your Photos with current filter prop. Returns promise.
+
+Notes:
+
+- Currently only supports highest quality export
+- Currently only supports MP4 export
+- Currently only supports exporting to user's cache directory with a generated UUID filename.
+- User will need to remove the saved video through their Photos app
+- Works with cached videos as well. (Checkout video-caching example)
+- If the video is has not began buffering (e.g. there is no internet connection) then the save function will throw an error.
+- If the video is buffering then the save function promise will return after the video has finished buffering and processing.
+
+Future:
+
+- Will support multiple qualities through options
+- Will support more formats in the future through options
+- Will support custom directory and file name through options
+
+### `seek`
+
+<PlatformsList types={['All']} />
+
+`seek(seconds)`
+
+Seek to the specified position represented by seconds. seconds is a float value.
+
+`seek()` can only be called after the `onLoad` event has fired. Once completed, the [onSeek](./events#onseek) event will be called.
+
+#### Exact seek
+
+<PlatformsList types={['iOS']} />
+
+By default iOS seeks within 100 milliseconds of the target position. If you need more accuracy, you can use the seek with tolerance method:
+
+`seek(seconds, tolerance)`
+
+tolerance is the max distance in milliseconds from the seconds position that's allowed. Using a more exact tolerance can cause seeks to take longer. If you want to seek exactly, set tolerance to 0.
+
+### `setVolume`
+
+<PlatformsList types={['Android', 'iOS']} />
+
+`setVolume(value): Promise<void>`
+
+This function will change the volume exactly like [volume](./props#volume) property. default value and range are the same then.
+
+### `getCurrentPosition`
+
+<PlatformsList types={['Android', 'iOS']} />
+
+`getCurrentPosition(): Promise<number>`
+
+This function retrieves and returns the precise current position of the video playback, measured in seconds.
+This function will throw an error if player is not initialized.
+
+
+### `setSource`
+
+<PlatformsList types={['Android', 'iOS']} />
+
+`setSource(source: ReactVideoSource): Promise<void>`
+
+This function will change the source exactly like [source](./props#source) property.
+Changing source with this function will overide source provided as props. 
+
+### `setFullScreen`
+
+<PlatformsList types={['Android', 'iOS']} />
+
+`setFullScreen(fullscreen): Promise<void>`
+
+If you set it to `true`, the player enters fullscreen mode. If you set it to `false`, the player exits fullscreen mode.
+
+On iOS, this displays the video in a fullscreen view controller with controls.
+
+On Android, this puts the navigation controls in fullscreen mode. It is not a complete fullscreen implementation, so you will still need to apply a style that makes the width and height match your screen dimensions to get a fullscreen video.
+
+### Example Usage
+
+```tsx
+const videoRef = useRef<VideoRef>(null);
+
+const someCoolFunctions = async () => {
+  if (!videoRef.current) {
+    return;
+  }
+
+  // present or dismiss fullscreen player
+  videoRef.current.presentFullscreenPlayer();
+  videoRef.current.dismissFullscreenPlayer();
+
+  // pause or resume the video
+  videoRef.current.pause();
+  videoRef.current.resume();
+
+  // save video to your Photos with current filter prop
+  const response = await videoRef.current.save();
+  const path = response.uri;
+
+  // seek to the specified position represented by seconds
+  videoRef.current.seek(200);
+  // or on iOS you can seek with tolerance
+  videoRef.current.seek(200, 10);
+};
+
+return (
+  <Video
+    ref={videoRef}
+    source={{uri: 'https://www.w3schools.com/html/mov_bbb.mp4'}}
+  />
+);
+```
+
+## Static methods
+
+### `getWidevineLevel`
+
+<PlatformsList types={['Android']} />
+
+Indicates whether the widevine level supported by device.
+
+Possible values are:
+
+- 0 - unable to determine widevine support (typically not supported)
+- 1, 2, 3 - Widevine level supported
+
+### `isCodecSupported`
+
+<PlatformsList types={['Android']} />
+
+Indicates whether the provided codec is supported level supported by device.
+
+parameters:
+
+- `mimetype`: mime type of codec to query
+- `width`, `height`: resolution to query
+
+Possible results:
+
+- `hardware` - codec is supported by hardware
+- `software` - codec is supported by software only
+- `unsupported` - codec is not supported
+
+### `isHEVCSupported`
+
+<PlatformsList types={['Android']} />
+
+Helper which Indicates whether the provided HEVC/1920\*1080 is supported level supported by device. It uses isCodecSupported internally.
+
+### Example Usage
+
+```tsx
+import { VideoDecoderProperties } from 'react-native-video';
+
+VideoDecoderProperties.getWidevineLevel().then((level) => {
+  ...
+});
+
+VideoDecoderProperties.isCodecSupported('video/hevc', 1920, 1080).then((support) => {
+  ...
+});
+
+VideoDecoderProperties.isHEVCSupported().then((support) => {
+  ...
+});
+```c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"className":"x:mx-auto x:flex x:max-w-(--nextra-content-width)","children":["$","$Ld",null,{"value":[{"value":[["$","$2",".0",{"children":[["$","code",".0",{"className":"nextra-code","dir":"ltr","children":"dismissFullscreenPlayer"}]]}]],"id":"dismissfullscreenplayer","depth":3},{"value":[["$","$2",".0",{"children":[["$","code",".0",{"className":"nextra-code","dir":"ltr","children":"pause"}]]}]],"id":"pause","depth":3},{"value":[["$","$2",".0",{"children":[["$","code",".0",{"className":"nextra-code","dir":"ltr","children":"presentFullscreenPlayer"}]]}]],"id":"presentfullscreenplayer","depth":3},{"value":[["$","$2",".0",{"children":[["$","code",".0",{"className":"nextra-code","dir":"ltr","children":"resume"}]]}]],"id":"resume","depth":3},{"value":[["$","$2",".0",{"children":[["$","code",".0",{"className":"nextra-code","dir":"ltr","children":"restoreUserInterfaceForPictureInPictureStopCompleted"}]]}]],"id":"restoreuserinterfaceforpictureinpicturestopcompleted","depth":3},{"value":[["$","$2",".0",{"children":[["$","code",".0",{"className":"nextra-code","dir":"ltr","children":"save"}]]}]],"id":"save","depth":3},{"value":[["$","$2",".0",{"children":[["$","code",".0",{"className":"nextra-code","dir":"ltr","children":"seek"}]]}]],"id":"seek","depth":3},{"value":"Exact seek","id":"exact-seek","depth":4},{"value":[["$","$2",".0",{"children":[["$","code",".0",{"className":"nextra-code","dir":"ltr","children":"setVolume"}]]}]],"id":"setvolume","depth":3},{"value":[["$","$2",".0",{"children":[["$","code",".0",{"className":"nextra-code","dir":"ltr","children":"getCurrentPosition"}]]}]],"id":"getcurrentposition","depth":3},{"value":[["$","$2",".0",{"children":[["$","code",".0",{"className":"nextra-code","dir":"ltr","children":"setSource"}]]}]],"id":"setsource","depth":3},{"value":[["$","$2",".0",{"children":[["$","code",".0",{"className":"nextra-code","dir":"ltr","children":"setFullScreen"}]]}]],"id":"setfullscreen","depth":3},{"value":"Example Usage","id":"example-usage","depth":3},{"value":"Static methods","id":"static-methods","depth":2},{"value":[["$","$2",".0",{"children":[["$","code",".0",{"className":"nextra-code","dir":"ltr","children":"getWidevineLevel"}]]}]],"id":"getwidevinelevel","depth":3},{"value":[["$","$2",".0",{"children":[["$","code",".0",{"className":"nextra-code","dir":"ltr","children":"isCodecSupported"}]]}]],"id":"iscodecsupported","depth":3},{"value":[["$","$2",".0",{"children":[["$","code",".0",{"className":"nextra-code","dir":"ltr","children":"isHEVCSupported"}]]}]],"id":"ishevcsupported","depth":3},{"value":"Example Usage","id":"example-usage-1","depth":3}],"children":[["$","$Le",null,{}],["$","$Lf",null,{"metadata":{"title":"Methods","filePath":"content/component/methods.mdx","timestamp":1797024441000},"sourceCode":"$10","children":["$L11","$L12"]}]]}]}],null,"$L13"]}],"p":"$@14","v":null,"s":"$b"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"component/methods","s":[]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@9","v":"$a","s":"$b"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Methods"}],["$","meta","1",{"name":"description","content":"Video component for React Native"}],["$","meta","2",{"property":"og:title","content":"React Native Video"}],["$","meta","3",{"property":"og:description","content":"A Video component for React Native"}],["$","meta","4",{"property":"og:image","content":"https://docs.thewidlarzgroup.com/react-native-video/thumbnail.jpg"}],["$","meta","5",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","6",{"name":"twitter:title","content":"React Native Video"}],["$","meta","7",{"name":"twitter:description","content":"A Video component for React Native"}],["$","meta","8",{"name":"twitter:image","content":"https://docs.thewidlarzgroup.com/react-native-video/thumbnail.jpg"}],["$","link","9",{"rel":"icon","href":"/favicon.png"}],["$","$L1a","10",{}]]}]}],null]}],null]}],"p":"$@1b","v":null,"s":"$b"}},"u":"$@1c","b":"SoLH1CYEBNrFlqe-3-scw"}
+1d:I[63894,["$3","$4","$5","$6"],"HeadingAnchor"]
+5f:I[97367,["$3","$4","$5","$6"],"OutletBoundary"]
+11:["$","div",null,{"id":"nextra-skip-nav"}]
+12:["$","main",null,{"data-pagefind-body":true,"children":[["$","h1",null,{"className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-bold x:mt-2 x:text-4xl","children":["Methods","$undefined"]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"This page shows the list of available methods"}],"\n",["$","h3",null,{"id":"dismissfullscreenplayer","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":[["$","code",null,{"className":"nextra-code","dir":"ltr","children":"dismissFullscreenPlayer"}],["$","$L1d",null,{"id":"dismissfullscreenplayer"}]]}],"\n",["$","p",null,{"className":"AZmjSG_paragraphStyle","children":["Platforms:",["$","span",null,{"className":"AZmjSG_spanStyle","children":" Android | iOS"}]]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","code",null,{"className":"nextra-code","dir":"ltr","children":"dismissFullscreenPlayer(): Promise<void>"}]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Take the player out of fullscreen mode."}],"\n",["$","blockquote",null,{"className":"x:not-first:mt-[1.25em] x:border-gray-300 x:italic x:text-gray-700 x:dark:border-gray-700 x:dark:text-gray-400 x:border-s-2 x:ps-[1.5em]","children":["\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"[!WARNING]\ndeprecated, use setFullScreen method instead"}],"\n"]}],"\n",["$","h3",null,{"id":"pause","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":[["$","code",null,{"className":"nextra-code","dir":"ltr","children":"pause"}],["$","$L1d",null,{"id":"pause"}]]}],"\n",["$","p",null,{"className":"AZmjSG_paragraphStyle","children":["Platforms:",["$","span",null,{"className":"AZmjSG_spanStyle","children":" Android | iOS"}]]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","code",null,{"className":"nextra-code","dir":"ltr","children":"pause(): Promise<void>"}]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Pause the video."}],"\n",["$","h3",null,{"id":"presentfullscreenplayer","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":[["$","code",null,{"className":"nextra-code","dir":"ltr","children":"presentFullscreenPlayer"}],["$","$L1d",null,{"id":"presentfullscreenplayer"}]]}],"\n",["$","p",null,{"className":"AZmjSG_paragraphStyle","children":["Platforms:",["$","span",null,{"className":"AZmjSG_spanStyle","children":" Android | iOS"}]]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","code",null,{"className":"nextra-code","dir":"ltr","children":"presentFullscreenPlayer(): Promise<void>"}]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Put the player in fullscreen mode."}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"On iOS, this displays the video in a fullscreen view controller with controls."}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"On Android, this puts the navigation controls in fullscreen mode. It is not a complete fullscreen implementation, so you will still need to apply a style that makes the width and height match your screen dimensions to get a fullscreen video."}],"\n",["$","blockquote",null,{"className":"x:not-first:mt-[1.25em] x:border-gray-300 x:italic x:text-gray-700 x:dark:border-gray-700 x:dark:text-gray-400 x:border-s-2 x:ps-[1.5em]","children":["\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"[!WARNING]\ndeprecated, use setFullScreen method instead"}],"\n"]}],"\n",["$","h3",null,{"id":"resume","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":["$L1e","$L1f"]}],"\n","$L20","\n","$L21","\n","$L22","\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","$L27","\n","$L28","\n","$L29","\n","$L2a","\n","$L2b","\n","$L2c","\n","$L2d","\n","$L2e","\n","$L2f","\n","$L30","\n","$L31","\n","$L32","\n","$L33","\n","$L34","\n","$L35","\n","$L36","\n","$L37","\n","$L38","\n","$L39","\n","$L3a","\n","$L3b","\n","$L3c","\n","$L3d","\n","$L3e","\n","$L3f","\n","$L40","\n","$L41","\n","$L42","\n","$L43","\n","$L44","\n","$L45","\n","$L46","\n","$L47","\n","$L48","\n","$L49","\n","$L4a","\n","$L4b","\n","$L4c","\n","$L4d","\n","$L4e","\n","$L4f","\n","$L50","\n","$L51","\n","$L52","\n","$L53","\n","$L54","\n","$L55","\n","$L56","\n","$L57","\n","$L58","\n","$L59","\n","$L5a","\n","$L5b","\n","$L5c","\n","$L5d","\n","$L5e"]}]
+13:["$","$L5f",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@60"}]}]
+1c:true
+61:I[22016,["$3","$4","$5","$6"],""]
+62:"ToggleWordWrapButton"
+63:I[83987,["$3","$4","$5","$6"],"$62"]
+b:300
+1e:["$","code",null,{"className":"nextra-code","dir":"ltr","children":"resume"}]
+1f:["$","$L1d",null,{"id":"resume"}]
+20:["$","p",null,{"className":"AZmjSG_paragraphStyle","children":["Platforms:",["$","span",null,{"className":"AZmjSG_spanStyle","children":" Android | iOS"}]]}]
+21:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","code",null,{"className":"nextra-code","dir":"ltr","children":"resume(): Promise<void>"}]}]
+22:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Resume the video."}]
+23:["$","h3",null,{"id":"restoreuserinterfaceforpictureinpicturestopcompleted","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":[["$","code",null,{"className":"nextra-code","dir":"ltr","children":"restoreUserInterfaceForPictureInPictureStopCompleted"}],["$","$L1d",null,{"id":"restoreuserinterfaceforpictureinpicturestopcompleted"}]]}]
+24:["$","p",null,{"className":"AZmjSG_paragraphStyle","children":["Platform:",["$","span",null,{"className":"AZmjSG_spanStyle","children":" iOS"}]]}]
+25:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","code",null,{"className":"nextra-code","dir":"ltr","children":"restoreUserInterfaceForPictureInPictureStopCompleted(restored)"}]}]
+26:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["This function corresponds to the completion handler in Apple’s ",["$","a",null,{"href":"https://developer.apple.com/documentation/avkit/avpictureinpicturecontrollerdelegate/1614703-pictureinpicturecontroller?language=objc","target":"_blank","rel":"noreferrer","className":"x:focus-visible:nextra-focus x:text-primary-600 x:underline x:hover:no-underline x:decoration-from-font x:[text-underline-position:from-font]","children":["restoreUserInterfaceForPictureInPictureStop",[" ",["$","svg",null,{"fill":"none","stroke":"currentColor","strokeLinecap":"round","strokeLinejoin":"round","strokeWidth":1.7,"viewBox":"0 0 24 24","height":"1em","className":"x:inline x:align-baseline x:shrink-0","children":[["$","path",null,{"d":"M7 17L17 7"}],["$","path",null,{"d":"M7 7h10v10"}]]}]]]}],". IMPORTANT: This function must be called after ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"onRestoreUserInterfaceForPictureInPictureStop"}]," is called."]}]
+27:["$","h3",null,{"id":"save","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":[["$","code",null,{"className":"nextra-code","dir":"ltr","children":"save"}],["$","$L1d",null,{"id":"save"}]]}]
+28:["$","p",null,{"className":"AZmjSG_paragraphStyle","children":["Platform:",["$","span",null,{"className":"AZmjSG_spanStyle","children":" iOS"}]]}]
+29:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","code",null,{"className":"nextra-code","dir":"ltr","children":"save(): Promise<{ uri: string }>"}]}]
+2a:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Save video to your Photos with current filter prop. Returns promise."}]
+2b:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Notes:"}]
+2c:["$","ul",null,{"className":"x:[:is(ol,ul)_&]:my-[.75em] x:not-first:mt-[1.25em] x:list-disc x:ms-[1.5em]","children":["\n",["$","li",null,{"className":"x:my-[.5em]","children":"Currently only supports highest quality export"}],"\n",["$","li",null,{"className":"x:my-[.5em]","children":"Currently only supports MP4 export"}],"\n",["$","li",null,{"className":"x:my-[.5em]","children":"Currently only supports exporting to user’s cache directory with a generated UUID filename."}],"\n",["$","li",null,{"className":"x:my-[.5em]","children":"User will need to remove the saved video through their Photos app"}],"\n",["$","li",null,{"className":"x:my-[.5em]","children":"Works with cached videos as well. (Checkout video-caching example)"}],"\n",["$","li",null,{"className":"x:my-[.5em]","children":"If the video is has not began buffering (e.g. there is no internet connection) then the save function will throw an error."}],"\n",["$","li",null,{"className":"x:my-[.5em]","children":"If the video is buffering then the save function promise will return after the video has finished buffering and processing."}],"\n"]}]
+2d:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Future:"}]
+2e:["$","ul",null,{"className":"x:[:is(ol,ul)_&]:my-[.75em] x:not-first:mt-[1.25em] x:list-disc x:ms-[1.5em]","children":["\n",["$","li",null,{"className":"x:my-[.5em]","children":"Will support multiple qualities through options"}],"\n",["$","li",null,{"className":"x:my-[.5em]","children":"Will support more formats in the future through options"}],"\n",["$","li",null,{"className":"x:my-[.5em]","children":"Will support custom directory and file name through options"}],"\n"]}]
+2f:["$","h3",null,{"id":"seek","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":[["$","code",null,{"className":"nextra-code","dir":"ltr","children":"seek"}],["$","$L1d",null,{"id":"seek"}]]}]
+30:["$","p",null,{"className":"AZmjSG_paragraphStyle","children":["Platforms:",["$","span",null,{"className":"AZmjSG_spanStyle","children":" All"}]]}]
+31:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","code",null,{"className":"nextra-code","dir":"ltr","children":"seek(seconds)"}]}]
+32:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Seek to the specified position represented by seconds. seconds is a float value."}]
+33:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":[["$","code",null,{"className":"nextra-code","dir":"ltr","children":"seek()"}]," can only be called after the ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"onLoad"}]," event has fired. Once completed, the ",["$","$L61",null,{"href":"./events#onseek","className":"x:focus-visible:nextra-focus x:text-primary-600 x:underline x:hover:no-underline x:decoration-from-font x:[text-underline-position:from-font]","children":"onSeek"}]," event will be called."]}]
+34:["$","h4",null,{"id":"exact-seek","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-xl","children":["Exact seek",["$","$L1d",null,{"id":"exact-seek"}]]}]
+35:["$","p",null,{"className":"AZmjSG_paragraphStyle","children":["Platform:",["$","span",null,{"className":"AZmjSG_spanStyle","children":" iOS"}]]}]
+36:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"By default iOS seeks within 100 milliseconds of the target position. If you need more accuracy, you can use the seek with tolerance method:"}]
+37:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","code",null,{"className":"nextra-code","dir":"ltr","children":"seek(seconds, tolerance)"}]}]
+38:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"tolerance is the max distance in milliseconds from the seconds position that’s allowed. Using a more exact tolerance can cause seeks to take longer. If you want to seek exactly, set tolerance to 0."}]
+39:["$","h3",null,{"id":"setvolume","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":[["$","code",null,{"className":"nextra-code","dir":"ltr","children":"setVolume"}],["$","$L1d",null,{"id":"setvolume"}]]}]
+3a:["$","p",null,{"className":"AZmjSG_paragraphStyle","children":["Platforms:",["$","span",null,{"className":"AZmjSG_spanStyle","children":" Android | iOS"}]]}]
+3b:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","code",null,{"className":"nextra-code","dir":"ltr","children":"setVolume(value): Promise<void>"}]}]
+3c:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["This function will change the volume exactly like ",["$","$L61",null,{"href":"./props#volume","className":"x:focus-visible:nextra-focus x:text-primary-600 x:underline x:hover:no-underline x:decoration-from-font x:[text-underline-position:from-font]","children":"volume"}]," property. default value and range are the same then."]}]
+3d:["$","h3",null,{"id":"getcurrentposition","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":[["$","code",null,{"className":"nextra-code","dir":"ltr","children":"getCurrentPosition"}],["$","$L1d",null,{"id":"getcurrentposition"}]]}]
+3e:["$","p",null,{"className":"AZmjSG_paragraphStyle","children":["Platforms:",["$","span",null,{"className":"AZmjSG_spanStyle","children":" Android | iOS"}]]}]
+3f:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","code",null,{"className":"nextra-code","dir":"ltr","children":"getCurrentPosition(): Promise<number>"}]}]
+40:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"This function retrieves and returns the precise current position of the video playback, measured in seconds.\nThis function will throw an error if player is not initialized."}]
+41:["$","h3",null,{"id":"setsource","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":[["$","code",null,{"className":"nextra-code","dir":"ltr","children":"setSource"}],["$","$L1d",null,{"id":"setsource"}]]}]
+42:["$","p",null,{"className":"AZmjSG_paragraphStyle","children":["Platforms:",["$","span",null,{"className":"AZmjSG_spanStyle","children":" Android | iOS"}]]}]
+43:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","code",null,{"className":"nextra-code","dir":"ltr","children":"setSource(source: ReactVideoSource): Promise<void>"}]}]
+44:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["This function will change the source exactly like ",["$","$L61",null,{"href":"./props#source","className":"x:focus-visible:nextra-focus x:text-primary-600 x:underline x:hover:no-underline x:decoration-from-font x:[text-underline-position:from-font]","children":"source"}]," property.\nChanging source with this function will overide source provided as props."]}]
+45:["$","h3",null,{"id":"setfullscreen","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":[["$","code",null,{"className":"nextra-code","dir":"ltr","children":"setFullScreen"}],["$","$L1d",null,{"id":"setfullscreen"}]]}]
+46:["$","p",null,{"className":"AZmjSG_paragraphStyle","children":["Platforms:",["$","span",null,{"className":"AZmjSG_spanStyle","children":" Android | iOS"}]]}]
+47:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","code",null,{"className":"nextra-code","dir":"ltr","children":"setFullScreen(fullscreen): Promise<void>"}]}]
+48:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["If you set it to ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"true"}],", the player enters fullscreen mode. If you set it to ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"false"}],", the player exits fullscreen mode."]}]
+49:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"On iOS, this displays the video in a fullscreen view controller with controls."}]
+4a:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"On Android, this puts the navigation controls in fullscreen mode. It is not a complete fullscreen implementation, so you will still need to apply a style that makes the width and height match your screen dimensions to get a fullscreen video."}]
+4b:["$","h3",null,{"id":"example-usage","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":["Example Usage",["$","$L1d",null,{"id":"example-usage"}]]}]
+4c:["$","div",null,{"data-pagefind-ignore":"all","className":"nextra-code x:relative x:not-first:mt-[1.25em]","children":["$undefined",["$","pre",null,{"className":"x:group x:focus-visible:nextra-focus x:overflow-x-auto x:subpixel-antialiased x:text-[.9em] x:bg-white x:dark:bg-black x:py-4 x:ring-1 x:ring-inset x:ring-gray-300 x:dark:ring-neutral-700 x:contrast-more:ring-gray-900 x:contrast-more:dark:ring-gray-50 x:contrast-more:contrast-150 x:rounded-md not-prose","tabIndex":"0","children":[["$","div",null,{"className":"x:group-hover:opacity-100 x:group-focus:opacity-100 x:opacity-0 x:transition x:focus-within:opacity-100 x:flex x:gap-1 x:absolute x:right-4 x:top-2","children":[["$","$L63",null,{"children":["$","svg",null,{"viewBox":"0 0 24 24","fill":"currentColor","height":"1em","children":["$","path",null,{"d":"M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z"}]}]}],false]}],["$","code",null,{"className":"nextra-code","dir":"ltr","children":[["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"const"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":" videoRef"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":" ="}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" useRef"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"<"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"VideoRef"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">("}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"null"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":");"}]]}],"\n",["$","span",null,{"children":" "}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"const"}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" someCoolFunctions"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":" ="}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":" async"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" () "}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"=>"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" {"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"  if"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" ("}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"!"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"videoRef.current) {"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"    return"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":";"}]]}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  }"}]}],"\n",["$","span",null,{"children":" "}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#6A737D","--shiki-dark":"#6A737D"},"children":"  // present or dismiss fullscreen player"}]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  videoRef.current."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"presentFullscreenPlayer"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"();"}]]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  videoRef.current."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"dismissFullscreenPlayer"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"();"}]]}],"\n",["$","span",null,{"children":" "}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#6A737D","--shiki-dark":"#6A737D"},"children":"  // pause or resume the video"}]}],"\n","$L64","\n","$L65","\n","$L66","\n","$L67","\n","$L68","\n","$L69","\n","$L6a","\n","$L6b","\n","$L6c","\n","$L6d","\n","$L6e","\n","$L6f","\n","$L70","\n","$L71","\n","$L72","\n","$L73","\n","$L74","\n","$L75","\n","$L76"]}]]}]]}]
+4d:["$","h2",null,{"id":"static-methods","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-10 x:border-b x:pb-1 x:text-3xl nextra-border","children":["Static methods",["$","$L1d",null,{"id":"static-methods"}]]}]
+4e:["$","h3",null,{"id":"getwidevinelevel","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":[["$","code",null,{"className":"nextra-code","dir":"ltr","children":"getWidevineLevel"}],["$","$L1d",null,{"id":"getwidevinelevel"}]]}]
+4f:["$","p",null,{"className":"AZmjSG_paragraphStyle","children":["Platform:",["$","span",null,{"className":"AZmjSG_spanStyle","children":" Android"}]]}]
+50:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Indicates whether the widevine level supported by device."}]
+51:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Possible values are:"}]
+52:["$","ul",null,{"className":"x:[:is(ol,ul)_&]:my-[.75em] x:not-first:mt-[1.25em] x:list-disc x:ms-[1.5em]","children":["\n",["$","li",null,{"className":"x:my-[.5em]","children":"0 - unable to determine widevine support (typically not supported)"}],"\n",["$","li",null,{"className":"x:my-[.5em]","children":"1, 2, 3 - Widevine level supported"}],"\n"]}]
+53:["$","h3",null,{"id":"iscodecsupported","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":[["$","code",null,{"className":"nextra-code","dir":"ltr","children":"isCodecSupported"}],["$","$L1d",null,{"id":"iscodecsupported"}]]}]
+54:["$","p",null,{"className":"AZmjSG_paragraphStyle","children":["Platform:",["$","span",null,{"className":"AZmjSG_spanStyle","children":" Android"}]]}]
+55:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Indicates whether the provided codec is supported level supported by device."}]
+56:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"parameters:"}]
+57:["$","ul",null,{"className":"x:[:is(ol,ul)_&]:my-[.75em] x:not-first:mt-[1.25em] x:list-disc x:ms-[1.5em]","children":["\n",["$","li",null,{"className":"x:my-[.5em]","children":[["$","code",null,{"className":"nextra-code","dir":"ltr","children":"mimetype"}],": mime type of codec to query"]}],"\n",["$","li",null,{"className":"x:my-[.5em]","children":[["$","code",null,{"className":"nextra-code","dir":"ltr","children":"width"}],", ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"height"}],": resolution to query"]}],"\n"]}]
+58:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Possible results:"}]
+59:["$","ul",null,{"className":"x:[:is(ol,ul)_&]:my-[.75em] x:not-first:mt-[1.25em] x:list-disc x:ms-[1.5em]","children":["\n",["$","li",null,{"className":"x:my-[.5em]","children":[["$","code",null,{"className":"nextra-code","dir":"ltr","children":"hardware"}]," - codec is supported by hardware"]}],"\n",["$","li",null,{"className":"x:my-[.5em]","children":[["$","code",null,{"className":"nextra-code","dir":"ltr","children":"software"}]," - codec is supported by software only"]}],"\n",["$","li",null,{"className":"x:my-[.5em]","children":[["$","code",null,{"className":"nextra-code","dir":"ltr","children":"unsupported"}]," - codec is not supported"]}],"\n"]}]
+5a:["$","h3",null,{"id":"ishevcsupported","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":[["$","code",null,{"className":"nextra-code","dir":"ltr","children":"isHEVCSupported"}],["$","$L1d",null,{"id":"ishevcsupported"}]]}]
+5b:["$","p",null,{"className":"AZmjSG_paragraphStyle","children":["Platform:",["$","span",null,{"className":"AZmjSG_spanStyle","children":" Android"}]]}]
+5c:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Helper which Indicates whether the provided HEVC/1920*1080 is supported level supported by device. It uses isCodecSupported internally."}]
+5d:["$","h3",null,{"id":"example-usage-1","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":["Example Usage",["$","$L1d",null,{"id":"example-usage-1"}]]}]
+5e:["$","div",null,{"data-pagefind-ignore":"all","className":"nextra-code x:relative x:not-first:mt-[1.25em]","children":["$undefined",["$","pre",null,{"className":"x:group x:focus-visible:nextra-focus x:overflow-x-auto x:subpixel-antialiased x:text-[.9em] x:bg-white x:dark:bg-black x:py-4 x:ring-1 x:ring-inset x:ring-gray-300 x:dark:ring-neutral-700 x:contrast-more:ring-gray-900 x:contrast-more:dark:ring-gray-50 x:contrast-more:contrast-150 x:rounded-md not-prose","tabIndex":"0","children":[["$","div",null,{"className":"x:group-hover:opacity-100 x:group-focus:opacity-100 x:opacity-0 x:transition x:focus-within:opacity-100 x:flex x:gap-1 x:absolute x:right-4 x:top-2","children":[["$","$L63",null,{"children":["$","svg",null,{"viewBox":"0 0 24 24","fill":"currentColor","height":"1em","children":["$","path",null,{"d":"M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z"}]}]}],false]}],["$","code",null,{"className":"nextra-code","dir":"ltr","children":[["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"import"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" { VideoDecoderProperties } "}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"from"}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":" 'react-native-video'"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":";"}]]}],"\n",["$","span",null,{"children":" "}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"VideoDecoderProperties."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"getWidevineLevel"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"()."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"then"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"(("}],["$","span",null,{"style":{"--shiki-light":"#E36209","--shiki-dark":"#FFAB70"},"children":"level"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":") "}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"=>"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" {"}]]}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"  ..."}]}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"});"}]}],"\n",["$","span",null,{"children":" "}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"VideoDecoderProperties."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"isCodecSupported"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"("}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"'video/hevc'"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":", "}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"1920"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":", "}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"1080"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":")."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"then"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"(("}],["$","span",null,{"style":{"--shiki-light":"#E36209","--shiki-dark":"#FFAB70"},"children":"support"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":") "}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"=>"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" {"}]]}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"  ..."}]}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"});"}]}],"\n","$L77","\n","$L78","\n","$L79","\n","$L7a"]}]]}]]}]
+60:null
+b:C
+64:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  videoRef.current."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"pause"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"();"}]]}]
+65:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  videoRef.current."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"resume"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"();"}]]}]
+66:["$","span",null,{"children":" "}]
+67:["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#6A737D","--shiki-dark":"#6A737D"},"children":"  // save video to your Photos with current filter prop"}]}]
+68:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"  const"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":" response"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":" ="}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":" await"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" videoRef.current."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"save"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"();"}]]}]
+69:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"  const"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":" path"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":" ="}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" response.uri;"}]]}]
+6a:["$","span",null,{"children":" "}]
+6b:["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#6A737D","--shiki-dark":"#6A737D"},"children":"  // seek to the specified position represented by seconds"}]}]
+6c:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  videoRef.current."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"seek"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"("}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"200"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":");"}]]}]
+6d:["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#6A737D","--shiki-dark":"#6A737D"},"children":"  // or on iOS you can seek with tolerance"}]}]
+6e:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  videoRef.current."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"seek"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"("}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"200"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":", "}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"10"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":");"}]]}]
+6f:["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"};"}]}]
+70:["$","span",null,{"children":" "}]
+71:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"return"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" ("}]]}]
+72:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  <"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":"Video"}]]}]
+73:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"    ref"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"{videoRef}"}]]}]
+74:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"    source"}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"{{uri: "}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"'https://www.w3schools.com/html/mov_bbb.mp4'"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"}}"}]]}]
+75:["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"  />"}]}]
+76:["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":");"}]}]
+77:["$","span",null,{"children":" "}]
+78:["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"VideoDecoderProperties."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"isHEVCSupported"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"()."}],["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"then"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"(("}],["$","span",null,{"style":{"--shiki-light":"#E36209","--shiki-dark":"#FFAB70"},"children":"support"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":") "}],["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"=>"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" {"}]]}]
+79:["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#D73A49","--shiki-dark":"#F97583"},"children":"  ..."}]}]
+7a:["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"});"}]}]
+9:"$undefined"
+1b:"$undefined"
+14:"$undefined"

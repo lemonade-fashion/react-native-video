@@ -1,0 +1,72 @@
+2:"$Sreact.fragment"
+3:"/react-native-video/_next/static/chunks/12zzghlqdi8c5.js"
+4:"/react-native-video/_next/static/chunks/17n3hxbl34bhc.js"
+5:"/react-native-video/_next/static/chunks/27qsrbtu73knc.js"
+6:"/react-native-video/_next/static/chunks/27jqzjzq3adxm.js"
+7:I[39756,["$3","$4","$5","$6"],"default"]
+8:I[37457,["$3","$4","$5","$6"],"default"]
+d:I[55169,["$3","$4","$5","$6"],"TOCProvider"]
+e:I[769,["$3","$4","$5","$6"],"Sidebar"]
+f:I[47486,["$3","$4","$5","$6"],"ClientWrapper"]
+11:I[63894,["$3","$4","$5","$6"],"HeadingAnchor"]
+1f:"ViewportBoundary"
+20:I[97367,["$3","$4","$5","$6"],"$1f"]
+21:"MetadataBoundary"
+22:I[97367,["$3","$4","$5","$6"],"$21"]
+23:"$Sreact.suspense"
+24:I[27201,["$3","$4","$5","$6"],"IconMark"]
+a:X
+a:C
+b:X
+10:T656,# Caching
+
+Caching is supported on `iOS` platforms with a CocoaPods setup, and on `android` using `SimpleCache`.
+
+## Android
+
+Android uses a LRU `SimpleCache` with a variable cache size that can be specified by bufferConfig - cacheSizeMB. This creates a folder named `RNVCache` in the app's `cache` folder. Do note RNV does not yet offer a native call to flush the cache, it can be flushed by clearing the app's cache.
+
+In addition, this resolves RNV6's repeated source URI call problem when looping a video on Android.
+
+## iOS
+
+### Technology
+
+The cache is backed by [SPTPersistentCache](https://github.com/spotify/SPTPersistentCache) and [DVAssetLoaderDelegate](https://github.com/vdugnist/DVAssetLoaderDelegate).
+
+### How Does It Work
+
+The caching is based on the url of the asset.
+SPTPersistentCache is a LRU ([Least Recently Used](<https://en.wikipedia.org/wiki/Cache_replacement_policies#Least_recently_used_(LRU)>)) cache.
+
+### Restrictions
+
+Currently, caching is only supported for URLs that end in a `.mp4`, `.m4v`, or `.mov` extension. In future versions, URLs that end in a query string (e.g. test.mp4?resolution=480p) will be support once dependencies allow access to the `Content-Type` header. At this time, HLS playlists (.m3u8) and videos that sideload text tracks are not supported and will bypass the cache.
+
+You will also receive warnings in the Xcode logs by using the `debug` mode. So if you are not 100% sure if your video is cached, check your Xcode logs!
+
+By default files expire after 30 days and the maximum cache size is 100mb.
+
+In a future release the cache might have more configurable options.c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"className":"x:mx-auto x:flex x:max-w-(--nextra-content-width)","children":["$","$Ld",null,{"value":[{"value":"Android","id":"android","depth":2},{"value":"iOS","id":"ios","depth":2},{"value":"Technology","id":"technology","depth":3},{"value":"How Does It Work","id":"how-does-it-work","depth":3},{"value":"Restrictions","id":"restrictions","depth":3}],"children":[["$","$Le",null,{}],["$","$Lf",null,{"metadata":{"title":"Caching","filePath":"content/other/caching.md","timestamp":1797024441000},"sourceCode":"$10","children":[["$","div",null,{"id":"nextra-skip-nav"}],["$","main",null,{"data-pagefind-body":true,"children":[["$","h1",null,{"className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-bold x:mt-2 x:text-4xl","children":["Caching","$undefined"]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["Caching is supported on ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"iOS"}]," platforms with a CocoaPods setup, and on ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"android"}]," using ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"SimpleCache"}],"."]}],"\n",["$","h2",null,{"id":"android","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-10 x:border-b x:pb-1 x:text-3xl nextra-border","children":["Android",["$","$L11",null,{"id":"android"}]]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["Android uses a LRU ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"SimpleCache"}]," with a variable cache size that can be specified by bufferConfig - cacheSizeMB. This creates a folder named ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"RNVCache"}]," in the app’s ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"cache"}]," folder. Do note RNV does not yet offer a native call to flush the cache, it can be flushed by clearing the app’s cache."]}],"\n","$L12","\n","$L13","\n","$L14","\n","$L15","\n","$L16","\n","$L17","\n","$L18","\n","$L19","\n","$L1a","\n","$L1b","\n","$L1c"]}]]}]]}]}],null,"$L1d"]}],"p":"$@1e","v":null,"s":"$b"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"other/caching","s":[]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@9","v":"$a","s":"$b"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L20",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L22",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$23",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Caching"}],["$","meta","1",{"name":"description","content":"Video component for React Native"}],["$","meta","2",{"property":"og:title","content":"React Native Video"}],["$","meta","3",{"property":"og:description","content":"A Video component for React Native"}],["$","meta","4",{"property":"og:image","content":"https://docs.thewidlarzgroup.com/react-native-video/thumbnail.jpg"}],["$","meta","5",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","6",{"name":"twitter:title","content":"React Native Video"}],["$","meta","7",{"name":"twitter:description","content":"A Video component for React Native"}],["$","meta","8",{"name":"twitter:image","content":"https://docs.thewidlarzgroup.com/react-native-video/thumbnail.jpg"}],["$","link","9",{"rel":"icon","href":"/favicon.png"}],["$","$L24","10",{}]]}]}],null]}],null]}],"p":"$@25","v":null,"s":"$b"}},"u":"$@26","b":"SoLH1CYEBNrFlqe-3-scw"}
+27:I[97367,["$3","$4","$5","$6"],"OutletBoundary"]
+12:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"In addition, this resolves RNV6’s repeated source URI call problem when looping a video on Android."}]
+13:["$","h2",null,{"id":"ios","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-10 x:border-b x:pb-1 x:text-3xl nextra-border","children":["iOS",["$","$L11",null,{"id":"ios"}]]}]
+14:["$","h3",null,{"id":"technology","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":["Technology",["$","$L11",null,{"id":"technology"}]]}]
+15:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["The cache is backed by ",["$","a",null,{"href":"https://github.com/spotify/SPTPersistentCache","target":"_blank","rel":"noreferrer","className":"x:focus-visible:nextra-focus x:text-primary-600 x:underline x:hover:no-underline x:decoration-from-font x:[text-underline-position:from-font]","children":["SPTPersistentCache",[" ",["$","svg",null,{"fill":"none","stroke":"currentColor","strokeLinecap":"round","strokeLinejoin":"round","strokeWidth":1.7,"viewBox":"0 0 24 24","height":"1em","className":"x:inline x:align-baseline x:shrink-0","children":[["$","path",null,{"d":"M7 17L17 7"}],["$","path",null,{"d":"M7 7h10v10"}]]}]]]}]," and ",["$","a",null,{"href":"https://github.com/vdugnist/DVAssetLoaderDelegate","target":"_blank","rel":"noreferrer","className":"x:focus-visible:nextra-focus x:text-primary-600 x:underline x:hover:no-underline x:decoration-from-font x:[text-underline-position:from-font]","children":["DVAssetLoaderDelegate",[" ",["$","svg",null,{"fill":"none","stroke":"currentColor","strokeLinecap":"round","strokeLinejoin":"round","strokeWidth":1.7,"viewBox":"0 0 24 24","height":"1em","className":"x:inline x:align-baseline x:shrink-0","children":[["$","path",null,{"d":"M7 17L17 7"}],["$","path",null,{"d":"M7 7h10v10"}]]}]]]}],"."]}]
+16:["$","h3",null,{"id":"how-does-it-work","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":["How Does It Work",["$","$L11",null,{"id":"how-does-it-work"}]]}]
+17:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["The caching is based on the url of the asset.\nSPTPersistentCache is a LRU (",["$","a",null,{"href":"https://en.wikipedia.org/wiki/Cache_replacement_policies#Least_recently_used_(LRU)","target":"_blank","rel":"noreferrer","className":"x:focus-visible:nextra-focus x:text-primary-600 x:underline x:hover:no-underline x:decoration-from-font x:[text-underline-position:from-font]","children":["Least Recently Used",[" ",["$","svg",null,{"fill":"none","stroke":"currentColor","strokeLinecap":"round","strokeLinejoin":"round","strokeWidth":1.7,"viewBox":"0 0 24 24","height":"1em","className":"x:inline x:align-baseline x:shrink-0","children":[["$","path",null,{"d":"M7 17L17 7"}],["$","path",null,{"d":"M7 7h10v10"}]]}]]]}],") cache."]}]
+18:["$","h3",null,{"id":"restrictions","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":["Restrictions",["$","$L11",null,{"id":"restrictions"}]]}]
+19:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["Currently, caching is only supported for URLs that end in a ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":".mp4"}],", ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":".m4v"}],", or ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":".mov"}]," extension. In future versions, URLs that end in a query string (e.g. test.mp4?resolution=480p) will be support once dependencies allow access to the ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"Content-Type"}]," header. At this time, HLS playlists (.m3u8) and videos that sideload text tracks are not supported and will bypass the cache."]}]
+1a:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["You will also receive warnings in the Xcode logs by using the ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"debug"}]," mode. So if you are not 100% sure if your video is cached, check your Xcode logs!"]}]
+1b:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"By default files expire after 30 days and the maximum cache size is 100mb."}]
+1c:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"In a future release the cache might have more configurable options."}]
+1d:["$","$L27",null,{"children":["$","$23",null,{"name":"Next.MetadataOutlet","children":"$@28"}]}]
+26:true
+b:300
+28:null
+b:C
+9:"$undefined"
+25:"$undefined"
+1e:"$undefined"

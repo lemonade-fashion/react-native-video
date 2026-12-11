@@ -1,0 +1,155 @@
+2:"$Sreact.fragment"
+3:"/react-native-video/_next/static/chunks/12zzghlqdi8c5.js"
+4:"/react-native-video/_next/static/chunks/17n3hxbl34bhc.js"
+5:"/react-native-video/_next/static/chunks/27qsrbtu73knc.js"
+6:"/react-native-video/_next/static/chunks/27jqzjzq3adxm.js"
+7:I[39756,["$3","$4","$5","$6"],"default"]
+8:I[37457,["$3","$4","$5","$6"],"default"]
+d:I[55169,["$3","$4","$5","$6"],"TOCProvider"]
+e:I[769,["$3","$4","$5","$6"],"Sidebar"]
+f:I[47486,["$3","$4","$5","$6"],"ClientWrapper"]
+15:"ViewportBoundary"
+16:I[97367,["$3","$4","$5","$6"],"$15"]
+17:"MetadataBoundary"
+18:I[97367,["$3","$4","$5","$6"],"$17"]
+19:"$Sreact.suspense"
+1a:I[27201,["$3","$4","$5","$6"],"IconMark"]
+a:X
+a:C
+b:X
+10:Tfbf,# Debugging
+
+This page describe useful tips for debugging and investigating issue in the package or in your application.
+
+## Using the sample app
+This repository contains multiple a sample implementation in example folder.
+It is always preferable to test behavior on a sample app than in a full app implementation.
+The basic sample allow to test a lot of feature.
+To use the sample you will need to do steps:
+- Clone this repository:  ``` git clone git@github.com:TheWidlarzGroup/react-native-video.git```
+- Go to root folder and build it. It will generate a transpiled version of the package in lib folder: ```cd react-native-video && yarn && yarn build```
+- Go to the sample and install it: ```cd example/basic && yarn install```
+- Build it ! for android ```yarn android``` for ios ```cd ios && pod install && cd .. && yarn ios``` 
+
+
+## HTTP playback doesn't work or  Black Screen on Release build (Android)
+If your video work on Debug mode, but on Release you see only black screen, please, check the link to your video. If you use 'http' protocol there, you will need to add next string to your AndroidManifest.xml file. [Details here](https://developer.android.com/guide/topics/manifest/application-element#usesCleartextTraffic)
+
+```xml
+<application
+ ...
+ android:usesCleartextTraffic="true"
+>
+```
+
+## Decoder Issue (Android)
+
+Devices have a maximum of simultaneous possible playback. It means you have reach this limit. Exoplayer returns: 'Unable to instantiate decoder'
+
+**known issue**: This issue happen really often in debug mode.
+
+## You cannot play clean content (all OS)
+
+Here are the steps to consider before opening a ticket in issue tracker
+
+## Check you can access to remote file
+
+Ensure you can download to manifest / content file with a browser for example
+
+## Check another player can read the content
+
+Usually clear playback can be read with all Video player. Then you should ensure content can be played without any issue with another player ([VideoLan/VLC](https://www.videolan.org/vlc/) is a good reference implementation)
+
+## You cannot play protected content (all OS)
+
+## Protected content gives error (token error / access forbidden) 
+
+If content is protected with an access token or any other http header, ensure you can access to you data with a wget call or a rest client app. You need to provide all needed access token / authentication parameters.
+
+## I need to debug network calls but I don't see them in react native debugging tools
+
+This is a react native limitation. React native tools can only see network calls done in JS.
+To achieve that, you need to record network trace to ensure communications with server is correct.
+[Charles proxy](https://www.charlesproxy.com/) or [Fiddler](https://www.telerik.com/fiddler) are a simple and useful tool to sniff all http/https calls.
+With these tool you should be able to analyze what is going on with network. You will see all access to content and DRM, audio / video chunks, ...
+
+Then try to compare exchanges with previous tests you made.
+
+## Debug media3: build from media3 source
+
+If you need to use a specific exoplayer version or patch default behavior, you may want to build from media3 source code.
+
+Building from media3 source is possible. You need to add 2 or 3 things in your app:
+
+### Configure player path
+
+You need to add following lines in settings.gradle to configure your media3 source path:
+
+```gradle
+gradle.ext.androidxMediaModulePrefix = 'media-'
+apply from: file("../../../../media3/core_settings.gradle")
+````
+
+Of course, you should replace with media3 source path. Be carefull, you need to use the same version (or version with compatible api) that the package support.
+
+### Enable building from source
+In your build.gradle file, add following setting:
+
+```gradle
+buildscript {
+    ext {
+        ...
+        buildFromMedia3Source = true
+        ...
+    }
+}
+```
+
+## It's still not working
+
+You can try to open a ticket or contact us for [premium support](https://www.thewidlarzgroup.com/?utm_source=rnv&utm_medium=docs#Contact)!c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"className":"x:mx-auto x:flex x:max-w-(--nextra-content-width)","children":["$","$Ld",null,{"value":[{"value":"Using the sample app","id":"using-the-sample-app","depth":2},{"value":"HTTP playback doesn’t work or  Black Screen on Release build (Android)","id":"http-playback-doesnt-work-or--black-screen-on-release-build-android","depth":2},{"value":"Decoder Issue (Android)","id":"decoder-issue-android","depth":2},{"value":"You cannot play clean content (all OS)","id":"you-cannot-play-clean-content-all-os","depth":2},{"value":"Check you can access to remote file","id":"check-you-can-access-to-remote-file","depth":2},{"value":"Check another player can read the content","id":"check-another-player-can-read-the-content","depth":2},{"value":"You cannot play protected content (all OS)","id":"you-cannot-play-protected-content-all-os","depth":2},{"value":"Protected content gives error (token error / access forbidden)","id":"protected-content-gives-error-token-error--access-forbidden","depth":2},{"value":"I need to debug network calls but I don’t see them in react native debugging tools","id":"i-need-to-debug-network-calls-but-i-dont-see-them-in-react-native-debugging-tools","depth":2},{"value":"Debug media3: build from media3 source","id":"debug-media3-build-from-media3-source","depth":2},{"value":"Configure player path","id":"configure-player-path","depth":3},{"value":"Enable building from source","id":"enable-building-from-source","depth":3},{"value":"It’s still not working","id":"its-still-not-working","depth":2}],"children":[["$","$Le",null,{}],["$","$Lf",null,{"metadata":{"title":"Debugging","filePath":"content/other/debug.md","timestamp":1797024441000},"sourceCode":"$10","children":["$L11","$L12"]}]]}]}],null,"$L13"]}],"p":"$@14","v":null,"s":"$b"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"other/debug","s":[]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@9","v":"$a","s":"$b"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Debugging"}],["$","meta","1",{"name":"description","content":"Video component for React Native"}],["$","meta","2",{"property":"og:title","content":"React Native Video"}],["$","meta","3",{"property":"og:description","content":"A Video component for React Native"}],["$","meta","4",{"property":"og:image","content":"https://docs.thewidlarzgroup.com/react-native-video/thumbnail.jpg"}],["$","meta","5",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","6",{"name":"twitter:title","content":"React Native Video"}],["$","meta","7",{"name":"twitter:description","content":"A Video component for React Native"}],["$","meta","8",{"name":"twitter:image","content":"https://docs.thewidlarzgroup.com/react-native-video/thumbnail.jpg"}],["$","link","9",{"rel":"icon","href":"/favicon.png"}],["$","$L1a","10",{}]]}]}],null]}],null]}],"p":"$@1b","v":null,"s":"$b"}},"u":"$@1c","b":"SoLH1CYEBNrFlqe-3-scw"}
+1d:I[63894,["$3","$4","$5","$6"],"HeadingAnchor"]
+3b:I[97367,["$3","$4","$5","$6"],"OutletBoundary"]
+11:["$","div",null,{"id":"nextra-skip-nav"}]
+12:["$","main",null,{"data-pagefind-body":true,"children":[["$","h1",null,{"className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-bold x:mt-2 x:text-4xl","children":["Debugging","$undefined"]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"This page describe useful tips for debugging and investigating issue in the package or in your application."}],"\n",["$","h2",null,{"id":"using-the-sample-app","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-10 x:border-b x:pb-1 x:text-3xl nextra-border","children":["Using the sample app",["$","$L1d",null,{"id":"using-the-sample-app"}]]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"This repository contains multiple a sample implementation in example folder.\nIt is always preferable to test behavior on a sample app than in a full app implementation.\nThe basic sample allow to test a lot of feature.\nTo use the sample you will need to do steps:"}],"\n",["$","ul",null,{"className":"x:[:is(ol,ul)_&]:my-[.75em] x:not-first:mt-[1.25em] x:list-disc x:ms-[1.5em]","children":["\n",["$","li",null,{"className":"x:my-[.5em]","children":["Clone this repository:  ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":" git clone git@github.com:TheWidlarzGroup/react-native-video.git"}]]}],"\n",["$","li",null,{"className":"x:my-[.5em]","children":["Go to root folder and build it. It will generate a transpiled version of the package in lib folder: ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"cd react-native-video && yarn && yarn build"}]]}],"\n",["$","li",null,{"className":"x:my-[.5em]","children":["Go to the sample and install it: ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"cd example/basic && yarn install"}]]}],"\n",["$","li",null,{"className":"x:my-[.5em]","children":["Build it ! for android ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"yarn android"}]," for ios ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"cd ios && pod install && cd .. && yarn ios"}]]}],"\n"]}],"\n",["$","h2",null,{"id":"http-playback-doesnt-work-or--black-screen-on-release-build-android","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-10 x:border-b x:pb-1 x:text-3xl nextra-border","children":["HTTP playback doesn’t work or  Black Screen on Release build (Android)",["$","$L1d",null,{"id":"http-playback-doesnt-work-or--black-screen-on-release-build-android"}]]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["If your video work on Debug mode, but on Release you see only black screen, please, check the link to your video. If you use ‘http’ protocol there, you will need to add next string to your AndroidManifest.xml file. ",["$","a",null,{"href":"https://developer.android.com/guide/topics/manifest/application-element#usesCleartextTraffic","target":"_blank","rel":"noreferrer","className":"x:focus-visible:nextra-focus x:text-primary-600 x:underline x:hover:no-underline x:decoration-from-font x:[text-underline-position:from-font]","children":["Details here",[" ",["$","svg",null,{"fill":"none","stroke":"currentColor","strokeLinecap":"round","strokeLinejoin":"round","strokeWidth":1.7,"viewBox":"0 0 24 24","height":"1em","className":"x:inline x:align-baseline x:shrink-0","children":[["$","path",null,{"d":"M7 17L17 7"}],["$","path",null,{"d":"M7 7h10v10"}]]}]]]}]]}],"\n",["$","div",null,{"data-pagefind-ignore":"all","className":"nextra-code x:relative x:not-first:mt-[1.25em]","children":["$undefined",["$","pre",null,{"className":"x:group x:focus-visible:nextra-focus x:overflow-x-auto x:subpixel-antialiased x:text-[.9em] x:bg-white x:dark:bg-black x:py-4 x:ring-1 x:ring-inset x:ring-gray-300 x:dark:ring-neutral-700 x:contrast-more:ring-gray-900 x:contrast-more:dark:ring-gray-50 x:contrast-more:contrast-150 x:rounded-md not-prose","tabIndex":"0","children":["$L1e","$L1f"]}]]}],"\n","$L20","\n","$L21","\n","$L22","\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","$L27","\n","$L28","\n","$L29","\n","$L2a","\n","$L2b","\n","$L2c","\n","$L2d","\n","$L2e","\n","$L2f","\n","$L30","\n","$L31","\n","$L32","\n","$L33","\n","$L34","\n","$L35","\n","$L36","\n","$L37","\n","$L38","\n","$L39","\n","$L3a"]}]
+13:["$","$L3b",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@3c"}]}]
+1c:true
+3d:"ToggleWordWrapButton"
+3e:I[83987,["$3","$4","$5","$6"],"$3d"]
+b:300
+1e:["$","div",null,{"className":"x:group-hover:opacity-100 x:group-focus:opacity-100 x:opacity-0 x:transition x:focus-within:opacity-100 x:flex x:gap-1 x:absolute x:right-4 x:top-2","children":[["$","$L3e",null,{"children":["$","svg",null,{"viewBox":"0 0 24 24","fill":"currentColor","height":"1em","children":["$","path",null,{"d":"M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z"}]}]}],false]}]
+1f:["$","code",null,{"className":"nextra-code","dir":"ltr","children":[["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"<"}],["$","span",null,{"style":{"--shiki-light":"#22863A","--shiki-dark":"#85E89D"},"children":"application"}]]}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":" ..."}]}],"\n",["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":" android:usesCleartextTraffic"}],["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":"="}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":"\"true\""}]]}],"\n",["$","span",null,{"children":["$","span",null,{"style":{"--shiki-light":"#24292E","--shiki-dark":"#E1E4E8"},"children":">"}]}]]}]
+20:["$","h2",null,{"id":"decoder-issue-android","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-10 x:border-b x:pb-1 x:text-3xl nextra-border","children":["Decoder Issue (Android)",["$","$L1d",null,{"id":"decoder-issue-android"}]]}]
+21:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Devices have a maximum of simultaneous possible playback. It means you have reach this limit. Exoplayer returns: ‘Unable to instantiate decoder’"}]
+22:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":[["$","strong",null,{"children":"known issue"}],": This issue happen really often in debug mode."]}]
+23:["$","h2",null,{"id":"you-cannot-play-clean-content-all-os","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-10 x:border-b x:pb-1 x:text-3xl nextra-border","children":["You cannot play clean content (all OS)",["$","$L1d",null,{"id":"you-cannot-play-clean-content-all-os"}]]}]
+24:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Here are the steps to consider before opening a ticket in issue tracker"}]
+25:["$","h2",null,{"id":"check-you-can-access-to-remote-file","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-10 x:border-b x:pb-1 x:text-3xl nextra-border","children":["Check you can access to remote file",["$","$L1d",null,{"id":"check-you-can-access-to-remote-file"}]]}]
+26:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Ensure you can download to manifest / content file with a browser for example"}]
+27:["$","h2",null,{"id":"check-another-player-can-read-the-content","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-10 x:border-b x:pb-1 x:text-3xl nextra-border","children":["Check another player can read the content",["$","$L1d",null,{"id":"check-another-player-can-read-the-content"}]]}]
+28:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["Usually clear playback can be read with all Video player. Then you should ensure content can be played without any issue with another player (",["$","a",null,{"href":"https://www.videolan.org/vlc/","target":"_blank","rel":"noreferrer","className":"x:focus-visible:nextra-focus x:text-primary-600 x:underline x:hover:no-underline x:decoration-from-font x:[text-underline-position:from-font]","children":["VideoLan/VLC",[" ",["$","svg",null,{"fill":"none","stroke":"currentColor","strokeLinecap":"round","strokeLinejoin":"round","strokeWidth":1.7,"viewBox":"0 0 24 24","height":"1em","className":"x:inline x:align-baseline x:shrink-0","children":[["$","path",null,{"d":"M7 17L17 7"}],["$","path",null,{"d":"M7 7h10v10"}]]}]]]}]," is a good reference implementation)"]}]
+29:["$","h2",null,{"id":"you-cannot-play-protected-content-all-os","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-10 x:border-b x:pb-1 x:text-3xl nextra-border","children":["You cannot play protected content (all OS)",["$","$L1d",null,{"id":"you-cannot-play-protected-content-all-os"}]]}]
+2a:["$","h2",null,{"id":"protected-content-gives-error-token-error--access-forbidden","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-10 x:border-b x:pb-1 x:text-3xl nextra-border","children":["Protected content gives error (token error / access forbidden)",["$","$L1d",null,{"id":"protected-content-gives-error-token-error--access-forbidden"}]]}]
+2b:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"If content is protected with an access token or any other http header, ensure you can access to you data with a wget call or a rest client app. You need to provide all needed access token / authentication parameters."}]
+2c:["$","h2",null,{"id":"i-need-to-debug-network-calls-but-i-dont-see-them-in-react-native-debugging-tools","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-10 x:border-b x:pb-1 x:text-3xl nextra-border","children":["I need to debug network calls but I don’t see them in react native debugging tools",["$","$L1d",null,{"id":"i-need-to-debug-network-calls-but-i-dont-see-them-in-react-native-debugging-tools"}]]}]
+2d:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["This is a react native limitation. React native tools can only see network calls done in JS.\nTo achieve that, you need to record network trace to ensure communications with server is correct.\n",["$","a",null,{"href":"https://www.charlesproxy.com/","target":"_blank","rel":"noreferrer","className":"x:focus-visible:nextra-focus x:text-primary-600 x:underline x:hover:no-underline x:decoration-from-font x:[text-underline-position:from-font]","children":["Charles proxy",[" ",["$","svg",null,{"fill":"none","stroke":"currentColor","strokeLinecap":"round","strokeLinejoin":"round","strokeWidth":1.7,"viewBox":"0 0 24 24","height":"1em","className":"x:inline x:align-baseline x:shrink-0","children":[["$","path",null,{"d":"M7 17L17 7"}],["$","path",null,{"d":"M7 7h10v10"}]]}]]]}]," or ",["$","a",null,{"href":"https://www.telerik.com/fiddler","target":"_blank","rel":"noreferrer","className":"x:focus-visible:nextra-focus x:text-primary-600 x:underline x:hover:no-underline x:decoration-from-font x:[text-underline-position:from-font]","children":["Fiddler",[" ",["$","svg",null,{"fill":"none","stroke":"currentColor","strokeLinecap":"round","strokeLinejoin":"round","strokeWidth":1.7,"viewBox":"0 0 24 24","height":"1em","className":"x:inline x:align-baseline x:shrink-0","children":[["$","path",null,{"d":"M7 17L17 7"}],["$","path",null,{"d":"M7 7h10v10"}]]}]]]}]," are a simple and useful tool to sniff all http/https calls.\nWith these tool you should be able to analyze what is going on with network. You will see all access to content and DRM, audio / video chunks, …"]}]
+2e:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Then try to compare exchanges with previous tests you made."}]
+2f:["$","h2",null,{"id":"debug-media3-build-from-media3-source","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-10 x:border-b x:pb-1 x:text-3xl nextra-border","children":["Debug media3: build from media3 source",["$","$L1d",null,{"id":"debug-media3-build-from-media3-source"}]]}]
+30:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"If you need to use a specific exoplayer version or patch default behavior, you may want to build from media3 source code."}]
+31:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Building from media3 source is possible. You need to add 2 or 3 things in your app:"}]
+32:["$","h3",null,{"id":"configure-player-path","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":["Configure player path",["$","$L1d",null,{"id":"configure-player-path"}]]}]
+33:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"You need to add following lines in settings.gradle to configure your media3 source path:"}]
+34:["$","div",null,{"data-pagefind-ignore":"all","className":"nextra-code x:relative x:not-first:mt-[1.25em]","children":["$undefined",["$","pre",null,{"className":"x:group x:focus-visible:nextra-focus x:overflow-x-auto x:subpixel-antialiased x:text-[.9em] x:bg-white x:dark:bg-black x:py-4 x:ring-1 x:ring-inset x:ring-gray-300 x:dark:ring-neutral-700 x:contrast-more:ring-gray-900 x:contrast-more:dark:ring-gray-50 x:contrast-more:contrast-150 x:rounded-md not-prose","tabIndex":"0","children":[["$","div",null,{"className":"x:group-hover:opacity-100 x:group-focus:opacity-100 x:opacity-0 x:transition x:focus-within:opacity-100 x:flex x:gap-1 x:absolute x:right-4 x:top-2","children":[["$","$L3e",null,{"children":["$","svg",null,{"viewBox":"0 0 24 24","fill":"currentColor","height":"1em","children":["$","path",null,{"d":"M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z"}]}]}],false]}],["$","code",null,{"className":"nextra-code","dir":"ltr","children":[["$","span",null,{"children":["$","span",null,{"children":"gradle.ext.androidxMediaModulePrefix = 'media-'"}]}],"\n",["$","span",null,{"children":["$","span",null,{"children":"apply from: file(\"../../../../media3/core_settings.gradle\")"}]}]]}]]}]]}]
+35:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Of course, you should replace with media3 source path. Be carefull, you need to use the same version (or version with compatible api) that the package support."}]
+36:["$","h3",null,{"id":"enable-building-from-source","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":["Enable building from source",["$","$L1d",null,{"id":"enable-building-from-source"}]]}]
+37:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"In your build.gradle file, add following setting:"}]
+38:["$","div",null,{"data-pagefind-ignore":"all","className":"nextra-code x:relative x:not-first:mt-[1.25em]","children":["$undefined",["$","pre",null,{"className":"x:group x:focus-visible:nextra-focus x:overflow-x-auto x:subpixel-antialiased x:text-[.9em] x:bg-white x:dark:bg-black x:py-4 x:ring-1 x:ring-inset x:ring-gray-300 x:dark:ring-neutral-700 x:contrast-more:ring-gray-900 x:contrast-more:dark:ring-gray-50 x:contrast-more:contrast-150 x:rounded-md not-prose","tabIndex":"0","children":[["$","div",null,{"className":"x:group-hover:opacity-100 x:group-focus:opacity-100 x:opacity-0 x:transition x:focus-within:opacity-100 x:flex x:gap-1 x:absolute x:right-4 x:top-2","children":[["$","$L3e",null,{"children":["$","svg",null,{"viewBox":"0 0 24 24","fill":"currentColor","height":"1em","children":["$","path",null,{"d":"M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z"}]}]}],false]}],["$","code",null,{"className":"nextra-code","dir":"ltr","children":[["$","span",null,{"children":["$","span",null,{"children":"buildscript {"}]}],"\n",["$","span",null,{"children":["$","span",null,{"children":"    ext {"}]}],"\n",["$","span",null,{"children":["$","span",null,{"children":"        ..."}]}],"\n",["$","span",null,{"children":["$","span",null,{"children":"        buildFromMedia3Source = true"}]}],"\n",["$","span",null,{"children":["$","span",null,{"children":"        ..."}]}],"\n",["$","span",null,{"children":["$","span",null,{"children":"    }"}]}],"\n",["$","span",null,{"children":["$","span",null,{"children":"}"}]}]]}]]}]]}]
+39:["$","h2",null,{"id":"its-still-not-working","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-10 x:border-b x:pb-1 x:text-3xl nextra-border","children":["It’s still not working",["$","$L1d",null,{"id":"its-still-not-working"}]]}]
+3a:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["You can try to open a ticket or contact us for ",["$","a",null,{"href":"https://www.thewidlarzgroup.com/?utm_source=rnv&utm_medium=docs#Contact","target":"_blank","rel":"noreferrer","className":"x:focus-visible:nextra-focus x:text-primary-600 x:underline x:hover:no-underline x:decoration-from-font x:[text-underline-position:from-font]","children":["premium support",[" ",["$","svg",null,{"fill":"none","stroke":"currentColor","strokeLinecap":"round","strokeLinejoin":"round","strokeWidth":1.7,"viewBox":"0 0 24 24","height":"1em","className":"x:inline x:align-baseline x:shrink-0","children":[["$","path",null,{"d":"M7 17L17 7"}],["$","path",null,{"d":"M7 7h10v10"}]]}]]]}],"!"]}]
+3c:null
+b:C
+9:"$undefined"
+1b:"$undefined"
+14:"$undefined"

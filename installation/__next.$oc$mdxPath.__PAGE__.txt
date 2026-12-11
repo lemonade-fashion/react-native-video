@@ -1,0 +1,257 @@
+2:"$Sreact.fragment"
+3:"/react-native-video/_next/static/chunks/12zzghlqdi8c5.js"
+4:"/react-native-video/_next/static/chunks/17n3hxbl34bhc.js"
+5:"/react-native-video/_next/static/chunks/27qsrbtu73knc.js"
+6:"/react-native-video/_next/static/chunks/27jqzjzq3adxm.js"
+7:I[39756,["$3","$4","$5","$6"],"default"]
+8:I[37457,["$3","$4","$5","$6"],"default"]
+d:I[55169,["$3","$4","$5","$6"],"TOCProvider"]
+e:I[769,["$3","$4","$5","$6"],"Sidebar"]
+f:I[47486,["$3","$4","$5","$6"],"ClientWrapper"]
+15:"ViewportBoundary"
+16:I[97367,["$3","$4","$5","$6"],"$15"]
+17:"MetadataBoundary"
+18:I[97367,["$3","$4","$5","$6"],"$17"]
+19:"$Sreact.suspense"
+1a:I[27201,["$3","$4","$5","$6"],"IconMark"]
+a:X
+a:C
+b:X
+10:T1271,# Installation
+Using npm:
+
+```shell
+npm install --save react-native-video
+```
+
+or using yarn:
+
+```shell
+yarn add react-native-video
+```
+
+Then follow the instructions for your platform to link react-native-video into your project
+
+# Specific platform installation
+<details>
+<summary>iOS</summary>
+
+## iOS
+
+### Standard Method
+Run `pod install` in the `ios` directory of your project.
+
+⚠️ from version `6.0.0` the minimum iOS version required is `13.0`. For more information see [updating section](updating.md)
+
+### Enable custom feature in podfile file
+
+Samples available in sample app see [sample pod file](https://github.com/TheWidlarzGroup/react-native-video/blob/9c669a2d8a53df36773fd82ff0917280d0659bc7/examples/basic/ios/Podfile#L34)
+
+#### Video caching
+
+To enable Video caching usage, add following line in your podfile:
+([more info here](other/caching.md))
+
+```podfile
+# enable Video caching
++ $RNVideoUseVideoCaching=true
+```
+
+#### Google IMA
+
+Google IMA is the google SDK to support Client Side Ads Integration (CSAI), see [google documentation](https://developers.google.com/interactive-media-ads/docs/sdks/ios/client-side) for more information.
+
+To enable google IMA usage define add following line in your podfile:
+```podfile
+$RNVideoUseGoogleIMA=true
+```
+
+**If you are using Expo you can use [expo plugin](other/expo.md) for it**
+
+</details>
+<details>
+<summary>Android</summary>
+
+## Android
+
+From version >= 6.0.0, your application needs to have kotlin version >= 1.8.0
+
+```:
+buildscript {
+    ...
+    ext.kotlinVersion = '1.8.0',
+    ext.compileSdkVersion = 34
+    ext.targetSdkVersion = 34
+    ...
+}
+```
+
+### Enable custom feature in gradle file
+
+**If you are using Expo you can use [expo plugin](other/expo.md) for it**
+
+You can disable or enable the following features by setting the following variables in your `android/build.gradle` file:
+- `useExoplayerIMA` - Enable Google IMA SDK (Ads support)
+- `useExoplayerRtsp` - Enable RTSP support
+- `useExoplayerSmoothStreaming` - Enable SmoothStreaming support
+- `useExoplayerDash` - Enable Dash support
+- `useExoplayerHls` - Enable HLS support
+
+Each of these features enabled will increase the size of your APK, so only enable the features you need.
+By default enabled features are: `useExoplayerSmoothStreaming`, `useExoplayerDash`, `useExoplayerHls`
+
+
+Example:
+
+```gradle
+buildscript {
+  ext {
+    ...
+    useExoplayerIMA = true
+    useExoplayerRtsp = true
+    useExoplayerSmoothStreaming = true
+    useExoplayerDash = true
+    useExoplayerHls = true
+    ...
+  }
+}
+```
+
+See [sample app](https://github.com/TheWidlarzGroup/react-native-video/blob/9c669a2d8a53df36773fd82ff0917280d0659bc7/examples/basic/android/build.gradle#L14C5-L14C5)
+
+</details>
+<details>
+<summary>Windows</summary>
+
+## Windows
+
+### Autolinking
+
+**React Native Windows 0.63 and above**
+
+Autolinking should automatically add react-native-video to your app.
+
+### Manual Linking
+
+**React Native Windows 0.62**
+
+Make the following additions to the given files manually:
+
+`windows\myapp.sln`
+
+Add the _ReactNativeVideoCPP_ project to your solution (eg. `windows\myapp.sln`):
+
+1. Open your solution in Visual Studio 2019
+2. Right-click Solution icon in Solution Explorer > Add > Existing Project...
+3. Select `node_modules\react-native-video\windows\ReactNativeVideoCPP\ReactNativeVideoCPP.vcxproj`
+
+`windows\myapp\myapp.vcxproj`
+
+Add a reference to _ReactNativeVideoCPP_ to your main application project (eg. `windows\myapp\myapp.vcxproj`):
+
+1. Open your solution in Visual Studio 2019
+2. Right-click main application project > Add > Reference...
+3. Check _ReactNativeVideoCPP_ from Solution Projects
+
+`pch.h`
+
+Add `#include "winrt/ReactNativeVideoCPP.h"`.
+
+`app.cpp`
+
+Add `PackageProviders().Append(winrt::ReactNativeVideoCPP::ReactPackageProvider());` before `InitializeComponent();`.
+
+**React Native Windows 0.61 and below**
+
+Follow the manual linking instructions for React Native Windows 0.62 above, but substitute _ReactNativeVideoCPP61_ for _ReactNativeVideoCPP_.
+
+</details>
+<details>
+<summary>tvOS</summary>
+
+## tvOS
+
+`react-native link react-native-video` doesn’t work properly with the tvOS target so we need to add the library manually.
+
+First select your project in Xcode.
+
+![tvOS step 1](../assets/tvOS-step-1.jpg)
+
+After that, select the tvOS target of your application and select « General » tab
+
+![tvOS step 2](../assets/tvOS-step-2.jpg)
+
+Scroll to « Linked Frameworks and Libraries » and tap on the + button
+
+![tvOS step 3](../assets/tvOS-step-3.jpg)
+
+Select RCTVideo-tvOS
+
+![tvOS step 4](../assets/tvOS-step-4.jpg)
+</details>
+</details>
+
+<details>
+<summary>visionOS</summary>
+
+## visionOS
+Run `pod install` in the `visionos` directory of your project
+
+</details>c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"className":"x:mx-auto x:flex x:max-w-(--nextra-content-width)","children":["$","$Ld",null,{"value":[{"value":"iOS","id":"ios","depth":2},{"value":"Standard Method","id":"standard-method","depth":3},{"value":"Enable custom feature in podfile file","id":"enable-custom-feature-in-podfile-file","depth":3},{"value":"Video caching","id":"video-caching","depth":4},{"value":"Google IMA","id":"google-ima","depth":4},{"value":"Android","id":"android","depth":2},{"value":"Enable custom feature in gradle file","id":"enable-custom-feature-in-gradle-file","depth":3},{"value":"Windows","id":"windows","depth":2},{"value":"Autolinking","id":"autolinking","depth":3},{"value":"Manual Linking","id":"manual-linking","depth":3},{"value":"tvOS","id":"tvos","depth":2},{"value":"visionOS","id":"visionos","depth":2}],"children":[["$","$Le",null,{}],["$","$Lf",null,{"metadata":{"title":"Installation","filePath":"content/installation.md","timestamp":1797024441000},"sourceCode":"$10","children":["$L11","$L12"]}]]}]}],null,"$L13"]}],"p":"$@14","v":null,"s":"$b"}}]]
+1:[["children",{"s":{"n":"mdxPath","t":"oc","k":"installation","s":[]},"h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@9","v":"$a","s":"$b"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L16",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Installation"}],["$","meta","1",{"name":"description","content":"Video component for React Native"}],["$","meta","2",{"property":"og:title","content":"React Native Video"}],["$","meta","3",{"property":"og:description","content":"A Video component for React Native"}],["$","meta","4",{"property":"og:image","content":"https://docs.thewidlarzgroup.com/react-native-video/thumbnail.jpg"}],["$","meta","5",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","6",{"name":"twitter:title","content":"React Native Video"}],["$","meta","7",{"name":"twitter:description","content":"A Video component for React Native"}],["$","meta","8",{"name":"twitter:image","content":"https://docs.thewidlarzgroup.com/react-native-video/thumbnail.jpg"}],["$","link","9",{"rel":"icon","href":"/favicon.png"}],["$","$L1a","10",{}]]}]}],null]}],null]}],"p":"$@1b","v":null,"s":"$b"}},"u":"$@1c","b":"SoLH1CYEBNrFlqe-3-scw"}
+1d:"ToggleWordWrapButton"
+1e:I[83987,["$3","$4","$5","$6"],"$1d"]
+1f:I[82522,["$3","$4","$5","$6"],"Details"]
+34:I[97367,["$3","$4","$5","$6"],"OutletBoundary"]
+11:["$","div",null,{"id":"nextra-skip-nav"}]
+12:["$","main",null,{"data-pagefind-body":true,"children":[["$","h1",null,{"className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-bold x:mt-2 x:text-4xl","children":["Installation","$undefined"]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Using npm:"}],"\n",["$","div",null,{"data-pagefind-ignore":"all","className":"nextra-code x:relative x:not-first:mt-[1.25em]","children":["$undefined",["$","pre",null,{"className":"x:group x:focus-visible:nextra-focus x:overflow-x-auto x:subpixel-antialiased x:text-[.9em] x:bg-white x:dark:bg-black x:py-4 x:ring-1 x:ring-inset x:ring-gray-300 x:dark:ring-neutral-700 x:contrast-more:ring-gray-900 x:contrast-more:dark:ring-gray-50 x:contrast-more:contrast-150 x:rounded-md not-prose","tabIndex":"0","children":[["$","div",null,{"className":"x:group-hover:opacity-100 x:group-focus:opacity-100 x:opacity-0 x:transition x:focus-within:opacity-100 x:flex x:gap-1 x:absolute x:right-4 x:top-2","children":[["$","$L1e",null,{"children":["$","svg",null,{"viewBox":"0 0 24 24","fill":"currentColor","height":"1em","children":["$","path",null,{"d":"M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z"}]}]}],false]}],["$","code",null,{"className":"nextra-code","dir":"ltr","children":["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"npm"}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":" install"}],["$","span",null,{"style":{"--shiki-light":"#005CC5","--shiki-dark":"#79B8FF"},"children":" --save"}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":" react-native-video"}]]}]}]]}]]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"or using yarn:"}],"\n",["$","div",null,{"data-pagefind-ignore":"all","className":"nextra-code x:relative x:not-first:mt-[1.25em]","children":["$undefined",["$","pre",null,{"className":"x:group x:focus-visible:nextra-focus x:overflow-x-auto x:subpixel-antialiased x:text-[.9em] x:bg-white x:dark:bg-black x:py-4 x:ring-1 x:ring-inset x:ring-gray-300 x:dark:ring-neutral-700 x:contrast-more:ring-gray-900 x:contrast-more:dark:ring-gray-50 x:contrast-more:contrast-150 x:rounded-md not-prose","tabIndex":"0","children":[["$","div",null,{"className":"x:group-hover:opacity-100 x:group-focus:opacity-100 x:opacity-0 x:transition x:focus-within:opacity-100 x:flex x:gap-1 x:absolute x:right-4 x:top-2","children":[["$","$L1e",null,{"children":["$","svg",null,{"viewBox":"0 0 24 24","fill":"currentColor","height":"1em","children":["$","path",null,{"d":"M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z"}]}]}],false]}],["$","code",null,{"className":"nextra-code","dir":"ltr","children":["$","span",null,{"children":[["$","span",null,{"style":{"--shiki-light":"#6F42C1","--shiki-dark":"#B392F0"},"children":"yarn"}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":" add"}],["$","span",null,{"style":{"--shiki-light":"#032F62","--shiki-dark":"#9ECBFF"},"children":" react-native-video"}]]}]}]]}]]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Then follow the instructions for your platform to link react-native-video into your project"}],"\n",["$","h1",null,{"className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-bold x:mt-2 x:text-4xl","children":["Specific platform installation","$undefined"]}],"\n",["$","$L1f",null,{"children":["\n",["$","summary",null,{"className":"x:focus-visible:nextra-focus x:cursor-pointer x:transition-colors x:hover:bg-gray-100 x:dark:hover:bg-neutral-800 x:select-none x:rounded x:[&::-webkit-details-marker]:hidden x:flex x:items-center","children":[["$","svg",null,{"viewBox":"0 0 24 24","stroke":"currentColor","fill":"none","strokeWidth":"3","height":"1em","className":"x:motion-reduce:transition-none x:ms-2 x:me-1 x:shrink-0 x:rtl:rotate-180 x:[[data-expanded]>summary:first-child>&]:rotate-90 x:transition","children":"$L20"}],"$L21","$undefined"]}],"\n","$L22","\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","$L27","\n","$L28","\n","$L29","\n","$L2a","\n","$L2b","\n","$L2c","\n","$L2d","\n","$L2e","\n","$L2f","\n"]}],"\n","$L30","\n","$L31","\n","$L32","\n\n","$L33"]}]
+13:["$","$L34",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@35"}]}]
+1c:true
+36:I[63894,["$3","$4","$5","$6"],"HeadingAnchor"]
+37:I[22016,["$3","$4","$5","$6"],""]
+46:I[26579,["$3","$4","$5","$6"],"ImageZoom"]
+b:300
+20:["$","path",null,{"d":"M9 5l7 7-7 7","strokeLinecap":"round","strokeLinejoin":"round"}]
+21:["$","h3",null,{"className":"x:grow x:hyphens-auto x:p-1","children":"iOS"}]
+22:["$","h2",null,{"id":"ios","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-10 x:border-b x:pb-1 x:text-3xl nextra-border","children":["iOS",["$","$L36",null,{"id":"ios"}]]}]
+23:["$","h3",null,{"id":"standard-method","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":["Standard Method",["$","$L36",null,{"id":"standard-method"}]]}]
+24:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["Run ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"pod install"}]," in the ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"ios"}]," directory of your project."]}]
+25:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["⚠️ from version ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"6.0.0"}]," the minimum iOS version required is ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"13.0"}],". For more information see ",["$","$L37",null,{"href":"updating","className":"x:focus-visible:nextra-focus x:text-primary-600 x:underline x:hover:no-underline x:decoration-from-font x:[text-underline-position:from-font]","children":"updating section"}]]}]
+26:["$","h3",null,{"id":"enable-custom-feature-in-podfile-file","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":["Enable custom feature in podfile file",["$","$L36",null,{"id":"enable-custom-feature-in-podfile-file"}]]}]
+27:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["Samples available in sample app see ",["$","a",null,{"href":"https://github.com/TheWidlarzGroup/react-native-video/blob/9c669a2d8a53df36773fd82ff0917280d0659bc7/examples/basic/ios/Podfile#L34","target":"_blank","rel":"noreferrer","className":"x:focus-visible:nextra-focus x:text-primary-600 x:underline x:hover:no-underline x:decoration-from-font x:[text-underline-position:from-font]","children":["sample pod file",[" ",["$","svg",null,{"fill":"none","stroke":"currentColor","strokeLinecap":"round","strokeLinejoin":"round","strokeWidth":1.7,"viewBox":"0 0 24 24","height":"1em","className":"x:inline x:align-baseline x:shrink-0","children":[["$","path",null,{"d":"M7 17L17 7"}],["$","path",null,{"d":"M7 7h10v10"}]]}]]]}]]}]
+28:["$","h4",null,{"id":"video-caching","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-xl","children":["Video caching",["$","$L36",null,{"id":"video-caching"}]]}]
+29:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["To enable Video caching usage, add following line in your podfile:\n(",["$","$L37",null,{"href":"other/caching","className":"x:focus-visible:nextra-focus x:text-primary-600 x:underline x:hover:no-underline x:decoration-from-font x:[text-underline-position:from-font]","children":"more info here"}],")"]}]
+2a:["$","div",null,{"data-pagefind-ignore":"all","className":"nextra-code x:relative x:not-first:mt-[1.25em]","children":["$undefined",["$","pre",null,{"className":"x:group x:focus-visible:nextra-focus x:overflow-x-auto x:subpixel-antialiased x:text-[.9em] x:bg-white x:dark:bg-black x:py-4 x:ring-1 x:ring-inset x:ring-gray-300 x:dark:ring-neutral-700 x:contrast-more:ring-gray-900 x:contrast-more:dark:ring-gray-50 x:contrast-more:contrast-150 x:rounded-md not-prose","tabIndex":"0","children":[["$","div",null,{"className":"x:group-hover:opacity-100 x:group-focus:opacity-100 x:opacity-0 x:transition x:focus-within:opacity-100 x:flex x:gap-1 x:absolute x:right-4 x:top-2","children":[["$","$L1e",null,{"children":["$","svg",null,{"viewBox":"0 0 24 24","fill":"currentColor","height":"1em","children":["$","path",null,{"d":"M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z"}]}]}],false]}],["$","code",null,{"className":"nextra-code","dir":"ltr","children":[["$","span",null,{"children":["$","span",null,{"children":"# enable Video caching"}]}],"\n",["$","span",null,{"children":["$","span",null,{"children":"+ $RNVideoUseVideoCaching=true"}]}]]}]]}]]}]
+2b:["$","h4",null,{"id":"google-ima","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-xl","children":["Google IMA",["$","$L36",null,{"id":"google-ima"}]]}]
+2c:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["Google IMA is the google SDK to support Client Side Ads Integration (CSAI), see ",["$","a",null,{"href":"https://developers.google.com/interactive-media-ads/docs/sdks/ios/client-side","target":"_blank","rel":"noreferrer","className":"x:focus-visible:nextra-focus x:text-primary-600 x:underline x:hover:no-underline x:decoration-from-font x:[text-underline-position:from-font]","children":["google documentation",[" ",["$","svg",null,{"fill":"none","stroke":"currentColor","strokeLinecap":"round","strokeLinejoin":"round","strokeWidth":1.7,"viewBox":"0 0 24 24","height":"1em","className":"x:inline x:align-baseline x:shrink-0","children":[["$","path",null,{"d":"M7 17L17 7"}],["$","path",null,{"d":"M7 7h10v10"}]]}]]]}]," for more information."]}]
+2d:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"To enable google IMA usage define add following line in your podfile:"}]
+2e:["$","div",null,{"data-pagefind-ignore":"all","className":"nextra-code x:relative x:not-first:mt-[1.25em]","children":["$undefined",["$","pre",null,{"className":"x:group x:focus-visible:nextra-focus x:overflow-x-auto x:subpixel-antialiased x:text-[.9em] x:bg-white x:dark:bg-black x:py-4 x:ring-1 x:ring-inset x:ring-gray-300 x:dark:ring-neutral-700 x:contrast-more:ring-gray-900 x:contrast-more:dark:ring-gray-50 x:contrast-more:contrast-150 x:rounded-md not-prose","tabIndex":"0","children":[["$","div",null,{"className":"x:group-hover:opacity-100 x:group-focus:opacity-100 x:opacity-0 x:transition x:focus-within:opacity-100 x:flex x:gap-1 x:absolute x:right-4 x:top-2","children":[["$","$L1e",null,{"children":["$","svg",null,{"viewBox":"0 0 24 24","fill":"currentColor","height":"1em","children":["$","path",null,{"d":"M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z"}]}]}],false]}],["$","code",null,{"className":"nextra-code","dir":"ltr","children":["$","span",null,{"children":["$","span",null,{"children":"$$RNVideoUseGoogleIMA=true"}]}]}]]}]]}]
+2f:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","strong",null,{"children":["If you are using Expo you can use ",["$","$L37",null,{"href":"other/expo","className":"x:focus-visible:nextra-focus x:text-primary-600 x:underline x:hover:no-underline x:decoration-from-font x:[text-underline-position:from-font]","children":"expo plugin"}]," for it"]}]}]
+30:["$","$L1f",null,{"children":["\n",["$","summary",null,{"className":"x:focus-visible:nextra-focus x:cursor-pointer x:transition-colors x:hover:bg-gray-100 x:dark:hover:bg-neutral-800 x:select-none x:rounded x:[&::-webkit-details-marker]:hidden x:flex x:items-center","children":[["$","svg",null,{"viewBox":"0 0 24 24","stroke":"currentColor","fill":"none","strokeWidth":"3","height":"1em","className":"x:motion-reduce:transition-none x:ms-2 x:me-1 x:shrink-0 x:rtl:rotate-180 x:[[data-expanded]>summary:first-child>&]:rotate-90 x:transition","children":["$","path",null,{"d":"M9 5l7 7-7 7","strokeLinecap":"round","strokeLinejoin":"round"}]}],["$","h3",null,{"className":"x:grow x:hyphens-auto x:p-1","children":"Android"}],"$undefined"]}],"\n",["$","h2",null,{"id":"android","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-10 x:border-b x:pb-1 x:text-3xl nextra-border","children":["Android",["$","$L36",null,{"id":"android"}]]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"From version >= 6.0.0, your application needs to have kotlin version >= 1.8.0"}],"\n",["$","div",null,{"data-pagefind-ignore":"all","className":"nextra-code x:relative x:not-first:mt-[1.25em]","children":["$undefined",["$","pre",null,{"className":"x:group x:focus-visible:nextra-focus x:overflow-x-auto x:subpixel-antialiased x:text-[.9em] x:bg-white x:dark:bg-black x:py-4 x:ring-1 x:ring-inset x:ring-gray-300 x:dark:ring-neutral-700 x:contrast-more:ring-gray-900 x:contrast-more:dark:ring-gray-50 x:contrast-more:contrast-150 x:rounded-md not-prose","tabIndex":"0","children":[["$","div",null,{"className":"x:group-hover:opacity-100 x:group-focus:opacity-100 x:opacity-0 x:transition x:focus-within:opacity-100 x:flex x:gap-1 x:absolute x:right-4 x:top-2","children":[["$","$L1e",null,{"children":["$","svg",null,{"viewBox":"0 0 24 24","fill":"currentColor","height":"1em","children":["$","path",null,{"d":"M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z"}]}]}],false]}],["$","code",null,{"className":"nextra-code","dir":"ltr","children":[["$","span",null,{"children":["$","span",null,{"children":"buildscript {"}]}],"\n",["$","span",null,{"children":["$","span",null,{"children":"    ..."}]}],"\n",["$","span",null,{"children":["$","span",null,{"children":"    ext.kotlinVersion = '1.8.0',"}]}],"\n",["$","span",null,{"children":["$","span",null,{"children":"    ext.compileSdkVersion = 34"}]}],"\n",["$","span",null,{"children":["$","span",null,{"children":"    ext.targetSdkVersion = 34"}]}],"\n",["$","span",null,{"children":["$","span",null,{"children":"    ..."}]}],"\n",["$","span",null,{"children":["$","span",null,{"children":"}"}]}]]}]]}]]}],"\n",["$","h3",null,{"id":"enable-custom-feature-in-gradle-file","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":["Enable custom feature in gradle file",["$","$L36",null,{"id":"enable-custom-feature-in-gradle-file"}]]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","strong",null,{"children":["If you are using Expo you can use ",["$","$L37",null,{"href":"other/expo","className":"x:focus-visible:nextra-focus x:text-primary-600 x:underline x:hover:no-underline x:decoration-from-font x:[text-underline-position:from-font]","children":"expo plugin"}]," for it"]}]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["You can disable or enable the following features by setting the following variables in your ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"android/build.gradle"}]," file:"]}],"\n",["$","ul",null,{"className":"x:[:is(ol,ul)_&]:my-[.75em] x:not-first:mt-[1.25em] x:list-disc x:ms-[1.5em]","children":["\n",["$","li",null,{"className":"x:my-[.5em]","children":[["$","code",null,{"className":"nextra-code","dir":"ltr","children":"useExoplayerIMA"}]," - Enable Google IMA SDK (Ads support)"]}],"\n",["$","li",null,{"className":"x:my-[.5em]","children":["$L38"," - Enable RTSP support"]}],"\n","$L39","\n","$L3a","\n","$L3b","\n"]}],"\n","$L3c","\n","$L3d","\n","$L3e","\n","$L3f","\n"]}]
+31:["$","$L1f",null,{"children":["\n",["$","summary",null,{"className":"x:focus-visible:nextra-focus x:cursor-pointer x:transition-colors x:hover:bg-gray-100 x:dark:hover:bg-neutral-800 x:select-none x:rounded x:[&::-webkit-details-marker]:hidden x:flex x:items-center","children":[["$","svg",null,{"viewBox":"0 0 24 24","stroke":"currentColor","fill":"none","strokeWidth":"3","height":"1em","className":"x:motion-reduce:transition-none x:ms-2 x:me-1 x:shrink-0 x:rtl:rotate-180 x:[[data-expanded]>summary:first-child>&]:rotate-90 x:transition","children":["$","path",null,{"d":"M9 5l7 7-7 7","strokeLinecap":"round","strokeLinejoin":"round"}]}],["$","h3",null,{"className":"x:grow x:hyphens-auto x:p-1","children":"Windows"}],"$undefined"]}],"\n",["$","h2",null,{"id":"windows","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-10 x:border-b x:pb-1 x:text-3xl nextra-border","children":["Windows",["$","$L36",null,{"id":"windows"}]]}],"\n",["$","h3",null,{"id":"autolinking","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":["Autolinking",["$","$L36",null,{"id":"autolinking"}]]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","strong",null,{"children":"React Native Windows 0.63 and above"}]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Autolinking should automatically add react-native-video to your app."}],"\n",["$","h3",null,{"id":"manual-linking","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-8 x:text-2xl","children":["Manual Linking",["$","$L36",null,{"id":"manual-linking"}]]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","strong",null,{"children":"React Native Windows 0.62"}]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Make the following additions to the given files manually:"}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","code",null,{"className":"nextra-code","dir":"ltr","children":"windows\\myapp.sln"}]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["Add the ",["$","em",null,{"children":"ReactNativeVideoCPP"}]," project to your solution (eg. ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"windows\\myapp.sln"}],"):"]}],"\n",["$","ol",null,{"className":"x:[:is(ol,ul)_&]:my-[.75em] x:not-first:mt-[1.25em] x:list-decimal x:ms-6","children":["\n",["$","li",null,{"className":"x:my-[.5em]","children":"Open your solution in Visual Studio 2019"}],"\n",["$","li",null,{"className":"x:my-[.5em]","children":"Right-click Solution icon in Solution Explorer > Add > Existing Project…"}],"\n",["$","li",null,{"className":"x:my-[.5em]","children":["Select ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"node_modules\\react-native-video\\windows\\ReactNativeVideoCPP\\ReactNativeVideoCPP.vcxproj"}]]}],"\n"]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","code",null,{"className":"nextra-code","dir":"ltr","children":"windows\\myapp\\myapp.vcxproj"}]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["Add a reference to ",["$","em",null,{"children":"ReactNativeVideoCPP"}]," to your main application project (eg. ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"windows\\myapp\\myapp.vcxproj"}],"):"]}],"\n",["$","ol",null,{"className":"x:[:is(ol,ul)_&]:my-[.75em] x:not-first:mt-[1.25em] x:list-decimal x:ms-6","children":["\n",["$","li",null,{"className":"x:my-[.5em]","children":"Open your solution in Visual Studio 2019"}],"\n",["$","li",null,{"className":"x:my-[.5em]","children":"Right-click main application project > Add > Reference…"}],"\n",["$","li",null,{"className":"x:my-[.5em]","children":["Check ",["$","em",null,{"children":"ReactNativeVideoCPP"}]," from Solution Projects"]}],"\n"]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"$L40"}],"\n","$L41","\n","$L42","\n","$L43","\n","$L44","\n","$L45","\n"]}]
+32:["$","$L1f",null,{"children":["\n",["$","summary",null,{"className":"x:focus-visible:nextra-focus x:cursor-pointer x:transition-colors x:hover:bg-gray-100 x:dark:hover:bg-neutral-800 x:select-none x:rounded x:[&::-webkit-details-marker]:hidden x:flex x:items-center","children":[["$","svg",null,{"viewBox":"0 0 24 24","stroke":"currentColor","fill":"none","strokeWidth":"3","height":"1em","className":"x:motion-reduce:transition-none x:ms-2 x:me-1 x:shrink-0 x:rtl:rotate-180 x:[[data-expanded]>summary:first-child>&]:rotate-90 x:transition","children":["$","path",null,{"d":"M9 5l7 7-7 7","strokeLinecap":"round","strokeLinejoin":"round"}]}],["$","h3",null,{"className":"x:grow x:hyphens-auto x:p-1","children":"tvOS"}],"$undefined"]}],"\n",["$","h2",null,{"id":"tvos","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-10 x:border-b x:pb-1 x:text-3xl nextra-border","children":["tvOS",["$","$L36",null,{"id":"tvos"}]]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":[["$","code",null,{"className":"nextra-code","dir":"ltr","children":"react-native link react-native-video"}]," doesn’t work properly with the tvOS target so we need to add the library manually."]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"First select your project in Xcode."}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","$L46",null,{"alt":"tvOS step 1","placeholder":"blur","src":{"src":"/react-native-video/_next/static/media/tvOS-step-1.2klwknon3cuxz.jpg","width":592,"height":230,"blurWidth":8,"blurHeight":3,"blurDataURL":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD/wAARCAADAAgDAREAAhEBAxEB/9sAQwAKBwcIBwYKCAgICwoKCw4YEA4NDQ4dFRYRGCMfJSQiHyIhJis3LyYpNCkhIjBBMTQ5Oz4+PiUuRElDPEg3PT47/9sAQwEKCwsODQ4cEBAcOygiKDs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD0u3uJZDh3zz6Cktwex//Z"}}]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"After that, select the tvOS target of your application and select « General » tab"}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","$L46",null,{"alt":"tvOS step 2","placeholder":"blur","src":{"src":"/react-native-video/_next/static/media/tvOS-step-2.36au04pysu0_m.jpg","width":682,"height":416,"blurWidth":8,"blurHeight":5,"blurDataURL":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD/wAARCAAFAAgDAREAAhEBAxEB/9sAQwAKBwcIBwYKCAgICwoKCw4YEA4NDQ4dFRYRGCMfJSQiHyIhJis3LyYpNCkhIjBBMTQ5Oz4+PiUuRElDPEg3PT47/9sAQwEKCwsODQ4cEBAcOygiKDs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD1yEsztG+CvpiluM//2Q=="}}]}],"\n","$L47","\n","$L48","\n","$L49","\n","$L4a","\n"]}]
+33:["$","$L1f",null,{"children":["\n",["$","summary",null,{"className":"x:focus-visible:nextra-focus x:cursor-pointer x:transition-colors x:hover:bg-gray-100 x:dark:hover:bg-neutral-800 x:select-none x:rounded x:[&::-webkit-details-marker]:hidden x:flex x:items-center","children":[["$","svg",null,{"viewBox":"0 0 24 24","stroke":"currentColor","fill":"none","strokeWidth":"3","height":"1em","className":"x:motion-reduce:transition-none x:ms-2 x:me-1 x:shrink-0 x:rtl:rotate-180 x:[[data-expanded]>summary:first-child>&]:rotate-90 x:transition","children":["$","path",null,{"d":"M9 5l7 7-7 7","strokeLinecap":"round","strokeLinejoin":"round"}]}],["$","h3",null,{"className":"x:grow x:hyphens-auto x:p-1","children":"visionOS"}],"$undefined"]}],"\n",["$","h2",null,{"id":"visionos","className":"x:tracking-tight x:text-slate-900 x:dark:text-slate-100 x:font-semibold x:target:animate-[fade-in_1.5s] x:mt-10 x:border-b x:pb-1 x:text-3xl nextra-border","children":["visionOS",["$","$L36",null,{"id":"visionos"}]]}],"\n",["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["Run ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"pod install"}]," in the ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"visionos"}]," directory of your project"]}],"\n"]}]
+35:null
+b:C
+38:["$","code",null,{"className":"nextra-code","dir":"ltr","children":"useExoplayerRtsp"}]
+39:["$","li",null,{"className":"x:my-[.5em]","children":[["$","code",null,{"className":"nextra-code","dir":"ltr","children":"useExoplayerSmoothStreaming"}]," - Enable SmoothStreaming support"]}]
+3a:["$","li",null,{"className":"x:my-[.5em]","children":[["$","code",null,{"className":"nextra-code","dir":"ltr","children":"useExoplayerDash"}]," - Enable Dash support"]}]
+3b:["$","li",null,{"className":"x:my-[.5em]","children":[["$","code",null,{"className":"nextra-code","dir":"ltr","children":"useExoplayerHls"}]," - Enable HLS support"]}]
+3c:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["Each of these features enabled will increase the size of your APK, so only enable the features you need.\nBy default enabled features are: ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"useExoplayerSmoothStreaming"}],", ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"useExoplayerDash"}],", ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"useExoplayerHls"}]]}]
+3d:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Example:"}]
+3e:["$","div",null,{"data-pagefind-ignore":"all","className":"nextra-code x:relative x:not-first:mt-[1.25em]","children":["$undefined",["$","pre",null,{"className":"x:group x:focus-visible:nextra-focus x:overflow-x-auto x:subpixel-antialiased x:text-[.9em] x:bg-white x:dark:bg-black x:py-4 x:ring-1 x:ring-inset x:ring-gray-300 x:dark:ring-neutral-700 x:contrast-more:ring-gray-900 x:contrast-more:dark:ring-gray-50 x:contrast-more:contrast-150 x:rounded-md not-prose","tabIndex":"0","children":[["$","div",null,{"className":"x:group-hover:opacity-100 x:group-focus:opacity-100 x:opacity-0 x:transition x:focus-within:opacity-100 x:flex x:gap-1 x:absolute x:right-4 x:top-2","children":[["$","$L1e",null,{"children":["$","svg",null,{"viewBox":"0 0 24 24","fill":"currentColor","height":"1em","children":["$","path",null,{"d":"M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z"}]}]}],false]}],["$","code",null,{"className":"nextra-code","dir":"ltr","children":[["$","span",null,{"children":["$","span",null,{"children":"buildscript {"}]}],"\n",["$","span",null,{"children":["$","span",null,{"children":"  ext {"}]}],"\n",["$","span",null,{"children":["$","span",null,{"children":"    ..."}]}],"\n",["$","span",null,{"children":["$","span",null,{"children":"    useExoplayerIMA = true"}]}],"\n",["$","span",null,{"children":["$","span",null,{"children":"    useExoplayerRtsp = true"}]}],"\n",["$","span",null,{"children":["$","span",null,{"children":"    useExoplayerSmoothStreaming = true"}]}],"\n",["$","span",null,{"children":["$","span",null,{"children":"    useExoplayerDash = true"}]}],"\n",["$","span",null,{"children":["$","span",null,{"children":"    useExoplayerHls = true"}]}],"\n",["$","span",null,{"children":["$","span",null,{"children":"    ..."}]}],"\n",["$","span",null,{"children":["$","span",null,{"children":"  }"}]}],"\n",["$","span",null,{"children":["$","span",null,{"children":"}"}]}]]}]]}]]}]
+3f:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["See ",["$","a",null,{"href":"https://github.com/TheWidlarzGroup/react-native-video/blob/9c669a2d8a53df36773fd82ff0917280d0659bc7/examples/basic/android/build.gradle#L14C5-L14C5","target":"_blank","rel":"noreferrer","className":"x:focus-visible:nextra-focus x:text-primary-600 x:underline x:hover:no-underline x:decoration-from-font x:[text-underline-position:from-font]","children":["sample app",[" ",["$","svg",null,{"fill":"none","stroke":"currentColor","strokeLinecap":"round","strokeLinejoin":"round","strokeWidth":1.7,"viewBox":"0 0 24 24","height":"1em","className":"x:inline x:align-baseline x:shrink-0","children":[["$","path",null,{"d":"M7 17L17 7"}],["$","path",null,{"d":"M7 7h10v10"}]]}]]]}]]}]
+40:["$","code",null,{"className":"nextra-code","dir":"ltr","children":"pch.h"}]
+41:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["Add ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"#include \"winrt/ReactNativeVideoCPP.h\""}],"."]}]
+42:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","code",null,{"className":"nextra-code","dir":"ltr","children":"app.cpp"}]}]
+43:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["Add ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"PackageProviders().Append(winrt::ReactNativeVideoCPP::ReactPackageProvider());"}]," before ",["$","code",null,{"className":"nextra-code","dir":"ltr","children":"InitializeComponent();"}],"."]}]
+44:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","strong",null,{"children":"React Native Windows 0.61 and below"}]}]
+45:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["Follow the manual linking instructions for React Native Windows 0.62 above, but substitute ",["$","em",null,{"children":"ReactNativeVideoCPP61"}]," for ",["$","em",null,{"children":"ReactNativeVideoCPP"}],"."]}]
+47:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Scroll to « Linked Frameworks and Libraries » and tap on the + button"}]
+48:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","$L46",null,{"alt":"tvOS step 3","placeholder":"blur","src":{"src":"/react-native-video/_next/static/media/tvOS-step-3.3m8z69ok03qci.jpg","width":768,"height":682,"blurWidth":8,"blurHeight":7,"blurDataURL":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD/wAARCAAHAAgDAREAAhEBAxEB/9sAQwAKBwcIBwYKCAgICwoKCw4YEA4NDQ4dFRYRGCMfJSQiHyIhJis3LyYpNCkhIjBBMTQ5Oz4+PiUuRElDPEg3PT47/9sAQwEKCwsODQ4cEBAcOygiKDs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD1+U+XJGVA5JzQB//Z"}}]}]
+49:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":"Select RCTVideo-tvOS"}]
+4a:["$","p",null,{"className":"x:not-first:mt-[1.25em] x:leading-7","children":["$","$L46",null,{"alt":"tvOS step 4","placeholder":"blur","src":{"src":"/react-native-video/_next/static/media/tvOS-step-4.0m_yu54tcnc3h.jpg","width":774,"height":426,"blurWidth":8,"blurHeight":4,"blurDataURL":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAgAAAQABAAD/wAARCAAEAAgDAREAAhEBAxEB/9sAQwAKBwcIBwYKCAgICwoKCw4YEA4NDQ4dFRYRGCMfJSQiHyIhJis3LyYpNCkhIjBBMTQ5Oz4+PiUuRElDPEg3PT47/9sAQwEKCwsODQ4cEBAcOygiKDs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD1NIkXJAPJJ60rDuf/2Q=="}}]}]
+9:"$undefined"
+1b:"$undefined"
+14:"$undefined"
